@@ -10,10 +10,10 @@
     flex-direction: row;
 }
 .items > .item > label {
-    width: 10%;
+    width: 20%;
 }
 .items > .preview {
-    margin-left: 10%;
+    margin-left: 20%;
 }
 .items > .item > span {
     flex-grow: 2;
