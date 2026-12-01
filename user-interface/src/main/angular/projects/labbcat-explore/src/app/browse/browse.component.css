@@ -1,0 +1,75 @@
+h1 {
+    text-align: left;
+    font-size: 15pt;
+    color: var(--theme-text-color);
+}
+h2 {
+    text-align: left;
+    font-size: 12pt;
+    color: var(--theme-text-color);
+}
+#home-link a {
+    color: var(--theme-text-color);
+    text-decoration: none;
+}
+#home-link a:visited {
+    color: var(--theme-text-color);
+}
+#home-link img {
+    height: 20px;
+    width: 20px;
+    vertical-align: center;
+}
+#browse {
+    margin: auto;
+}
+summary {
+    cursor: zoom-in;
+}
+details[open] summary {
+    cursor: zoom-out;
+}
+
+.transcript, .more {
+    margin-left: 20px;
+}
+.transcript img, summary img {
+    height: 16px;
+    width: 16px;
+    padding-right: 7px;
+}
+
+.transcript-count {
+    color: #AAAAAA;
+}
+
+summary {
+    cursor: zoom-in;
+}
+details[open] summary {
+    cursor: zoom-out;
+}
+
+#search {
+    display: flex;
+    flex-direction: row; 
+}
+#search input.active, #search input:focus {
+    flex-grow: 2;
+}
+
+#matches {
+    width: 100%;
+}
+.before-match {
+    text-align: right;
+}
+.match-text {
+    text-align: center;
+    background: yellow;
+    padding-left: 3px;
+    padding-right: 3px;
+}
+.after-match {
+    text-align: left;
+}

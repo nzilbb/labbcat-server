@@ -1,0 +1,80 @@
+<h1 id="home-link">
+  <a [routerLink]="['/','explore']">
+    <img src="{{environment.imagesLocation}}/home.svg">
+    {{title}}
+  </a>
+</h1>
+<div id="search">
+  <input [(ngModel)]="query"
+         [class.active]="query"
+         (keyup.enter)="search();">
+  <lib-button id="clear-button"
+              icon="⌫" img="delete.svg"
+              i18n-title title="Clear search"
+              [disabled]="!query"
+              (press)="query = ''"></lib-button>
+  <lib-button id="search-button"
+              icon="🔍" img="magnifying-glass.svg"
+              [processing]="searching"
+              i18n-title title="Search transcript text"
+              [disabled]="!query"
+              (press)="search();"></lib-button>
+</div>
+<lib-task *ngIf="threadId && searching"
+          [threadId]="threadId"
+          [autoOpenResults]="false"
+          [showName]="false"
+          [showStatus]="false"
+          [purgeHistoryIfInvalid]="false"
+          (finished)="nextResultsPage()"></lib-task>
+<table *ngIf="!searching && matches && query" id="matches">
+  <caption *ngIf="matchCount == 0" i18n>There were no matching transcripts.</caption>
+  <tbody *ngIf="matchCount > 0">
+    <tr class="match" *ngFor="let match of matches">
+      <td class="before-match">{{match.BeforeMatch}}</td>
+      <td class="match-text">
+        <a [routerLink]="['/','explore','transcript']"
+           [queryParams]="{id: match.Transcript, threadId: threadId}"
+           [fragment]="matchHash(match)"
+           i18n-title title="Open transcript">{{match.Text}}</a></td>
+      <td class="after-match">{{match.AfterMatch}}</td>
+    </tr>
+  </tbody>
+  <tfoot *ngIf="matches && matches.length > 0 && matches.length < matchCount"><td>
+      <lib-button icon="..." img="ellipses.svg"
+                  [processing]="loadingResults"
+                  i18n-label label="More"
+                  i18n-title title="List more search results"
+                  (press)="nextResultsPage()"></lib-button>
+</td></tfoot>
+</table>
+<div *ngIf="!threadId || !query"><h2 id="browse-label" i18n>Collections</h2>
+  <div id="browse">
+    <ng-container *ngFor="let corpusId of corpora">
+      <details *ngIf="transcriptCount[corpusId] > 0" class="corpus">
+        <summary (click)="clickCorpus(corpusId)"
+                 i18n-title title="Collection of transcripts">
+          <img src="{{environment.imagesLocation}}/folder.svg">
+          <span class="corpus-id">{{corpusId}}</span>
+          <span class="transcript-count" i18n-title title="Number of transcripts in this collection"> ({{transcriptCount[corpusId]}} <span class="recordings" i18n="[N] recordings">recordings</span>)</span>
+        </summary>
+        <div class="transcript" *ngFor="let transcriptId of transcripts[corpusId]">
+          <a [routerLink]="['/','explore','transcript']"
+             [queryParams]="{id: transcriptId}"
+             i18n-title title="Open transcript/recording">
+            <img src="{{environment.imagesLocation}}/document.svg">
+            {{transcriptId}}
+          </a>
+        </div>
+        <lib-wait [inSitu]="true" *ngIf="processingCorpus[corpusId]"></lib-wait>
+        <div class="more" *ngIf="transcripts[corpusId].length < transcriptCount[corpusId]">
+          <lib-button icon="..." img="ellipses.svg"
+                      [processing]="processingCorpus[corpusId]"
+                      i18n-label label="More"
+                      i18n-title title="List more transcripts for this collection"
+                      (press)="nextPage(corpusId)"></lib-button>
+        </div>
+      </details>
+    </ng-container>
+  </div>
+</div>

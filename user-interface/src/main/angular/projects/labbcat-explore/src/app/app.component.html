@@ -1,0 +1,14 @@
+<header innerHTML="{{header}}">
+  <h1 *ngIf="!production">{{ title }}</h1>
+</header>
+<aside id="messages"><lib-messages></lib-messages></aside>
+<div id="main">
+  <nav>
+    <app-browse></app-browse>
+  </nav>
+  <article>
+    <router-outlet></router-outlet>
+  </article>
+  <aside><!-- user info --></aside>
+</div>
+<footer innerHTML="{{footer}}"></footer>

@@ -431,6 +431,135 @@
           }
         }
       }
+    },
+    "labbcat-explore": {
+      "projectType": "application",
+      "schematics": {},
+      "root": "projects/labbcat-explore",
+      "sourceRoot": "projects/labbcat-explore/src",
+      "prefix": "app",
+      "i18n" : {
+          "sourceLocale": "en",
+          "locales": {
+              "es": "src/locale/messages.es.xlf"
+          }
+      },
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:application",
+          "options": {
+            "outputPath": "dist/labbcat-explore",
+            "index": "projects/labbcat-explore/src/index.html",
+            "browser": "projects/labbcat-explore/src/main.ts",
+            "polyfills": [
+              "zone.js"
+            ],
+            "tsConfig": "projects/labbcat-explore/tsconfig.app.json",
+            "localize": ["es"],
+            "aot": true,
+            "assets": [
+              "projects/labbcat-explore/src/favicon.ico",
+              "projects/labbcat-explore/src/assets"
+            ],
+            "styles": [
+              "projects/labbcat-explore/src/styles.css"
+            ],
+              "scripts": [
+                "projects/labbcat-common/src/nzilbb.labbcat.js",
+                "projects/labbcat-common/src/nzilbb.ag.js"
+              ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/labbcat-explore/src/environments/environment.ts",
+                  "with": "projects/labbcat-explore/src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "extractLicenses": true,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "2mb",
+                  "maximumError": "5mb"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "6kb",
+                  "maximumError": "10kb"
+                }
+              ]
+            }
+          }
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "buildTarget": "labbcat-explore:build"
+          },
+          "configurations": {
+            "production": {
+              "buildTarget": "labbcat-explore:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "labbcat-explore:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "projects/labbcat-explore/src/test.ts",
+            "polyfills": "projects/labbcat-explore/src/polyfills.ts",
+            "tsConfig": "projects/labbcat-explore/tsconfig.spec.json",
+            "karmaConfig": "projects/labbcat-explore/karma.conf.js",
+            "assets": [
+              "projects/labbcat-explore/src/favicon.ico",
+              "projects/labbcat-explore/src/assets"
+            ],
+            "styles": [
+              "projects/labbcat-explore/src/styles.css"
+            ],
+              "scripts": [
+                "projects/labbcat-common/src/nzilbb.labbcat.js",
+                "projects/labbcat-common/src/nzilbb.ag.js"
+              ]
+          }
+        },
+        "lint": {
+          "builder": "@angular-devkit/build-angular:tslint",
+          "options": {
+            "tsConfig": [
+              "projects/labbcat-explore/tsconfig.app.json",
+              "projects/labbcat-explore/tsconfig.spec.json",
+              "projects/labbcat-explore/e2e/tsconfig.json"
+            ],
+            "exclude": [
+              "**/node_modules/**"
+            ]
+          }
+        },
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "projects/labbcat-explore/e2e/protractor.conf.js",
+            "devServerTarget": "labbcat-explore:serve"
+          },
+          "configurations": {
+            "production": {
+              "devServerTarget": "labbcat-explore:serve:production"
+            }
+          }
+        }
+      }
     }
   },
   "cli": {

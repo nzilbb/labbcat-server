@@ -1,0 +1,186 @@
+lib-wait {
+    position: absolute;
+    left: 0px;
+}
+.loading, .loading * {
+    cursor: progress; 
+}
+/* Before any words are loaded, the transcript looks blank which can be alarming
+   so the user sees a hopefully reassuring animation indicating that stuff is happening: */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.words-loading {
+    color: var(--theme-text-color);
+    animation-name: pulse;
+    animation-duration: 2s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+.words-loading::before {
+    content: '. . .';
+}
+
+#transcript {
+    max-width: 1000px;
+    margin: auto;
+    margin-top: 50px; /* Don't have media cover up tabs */
+}
+.main-participant {
+    font-weight: bold;
+}
+.highlight {
+    background-color: yellow;
+}
+.match {
+    background-color: lightgreen;
+}
+@keyframes fade-background-in {
+    from { background-color: transparent; }
+    to { background-color: lightgray; }
+}
+.playing {
+    animation-name: fade-background-in;
+    animation-duration: 2s;
+    background-color: lightgray;
+}
+@keyframes fade-background-out {
+    from { background-color: lightgray; }
+    to { background-color: white; }
+}
+.played {
+    animation-name: fade-background-out;
+    animation-duration: 2s;
+    background-color: transparent;
+}
+nav, nav > div {
+    position: fixed;
+    top: 50%;
+    z-index: 5; /* above media */
+}
+#previous-transcript-link {
+    text-align: left;
+}
+#previous-transcript-link a:hover::after {
+    content: attr(title);
+    background-color: var(--theme-background-color);
+}
+#next-transcript-link {
+    right: 10px;
+    text-align: right;
+}
+#next-transcript-link a:hover::before {
+    content: attr(title);
+    background-color: var(--theme-background-color);
+}
+#previous-transcript-link img, #next-transcript-link img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+}
+
+#temporal-blocks {
+    margin-left: 20px; /* leave space for previous-transcript link */
+}
+/* consecutive blocks are vertical, simultaneous are horizontal */
+#temporal-blocks .block {
+    display: flex;
+}
+#temporal-blocks .consecutive {
+    flex-direction: column;
+}
+#temporal-blocks .simultaneous {
+    flex-direction: row;
+}
+#temporal-blocks .simultaneous .utterance {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+#temporal-blocks .consecutive, #temporal-blocks .simultaneous .utterance {
+    border-left: 1px darkgray solid;
+    border-bottom: 1px darkgray solid;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    margin: 5px;
+    margin-top: 15px;
+    padding: 5px;
+}
+
+/* only the first consecutive utterance, simultaneous utterances are all labelled */
+.words {
+    margin-left: 2.5vw;
+}
+.words > .word  {
+    padding-left: 0px;
+    padding-right: 0px;
+}
+#temporal-blocks .block legend {
+    display: block;
+    font-style: italic;
+    color: darkgray;
+    position: relative;
+    top: -12pt;
+    margin-bottom: -12pt; /* so the legend doesn't displace the words below */
+}
+#temporal-blocks .consecutive legend {
+    display: none;
+}
+#temporal-blocks .consecutive .utterance:first-child legend {
+    display: block;
+}
+
+/* padding between utterances in the same turn */
+.utterance:not(:first-child) {
+    padding-top: 0.75em;
+}
+.colon { opacity: 0; } /* Invisible, but present when they copy/paste */
+.token {
+    display: inline-block;
+    padding-right: 5px;
+}
+
+#media {
+    float: right;
+}
+#media > div > * {
+    position: fixed;
+    top: 0px;
+    right: 0px;
+    width: 300px;
+    background: transparent;
+    padding: 0px;
+}
+@keyframes grow {
+    from { width: 300px; }
+    to { width: 50%; }   
+}
+@keyframes shrink {
+    from { width: 50%; }
+    to { width: 300px; }   
+}
+#media > div > img, #media > div > video {
+    animation-name: shrink;
+    animation-duration: 0.5s;
+}
+#media:hover > div > img, #media:hover > div > video {
+    animation-name: grow;
+    animation-duration: 0.5s;
+    width: 50%;
+}
+.play-button {
+    float: left;
+}
+.play-button img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    opacity: 0;
+}
+.utterance:hover .play-button img {
+    width: 16px;
+    height: 16px;
+    vertical-align: middle;
+    opacity: 1;
+}

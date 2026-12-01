@@ -1,0 +1,120 @@
+<lib-wait *ngIf="loading"></lib-wait>
+<h1 id="title">{{id}}</h1>
+<div *ngIf="transcript" id="transcript">
+
+  <!-- previous/next transcript -->
+  <nav>
+    <div *ngIf="transcript.first('previous-transcript')"
+         id="previous-transcript-link">
+      <a rel="prev"
+         [routerLink]="['..','transcript']" [queryParams]="{id: transcript.first('previous-transcript').label, threadId: threadId}"
+         accesskey="p"
+         i18n-title title="Previous">
+        <img src="{{imagesLocation}}/previous.svg"
+             i18n-alt alt="Previous"
+             i18n-title title="Previous transcript in the episode">
+      </a>
+    </div>
+    <div *ngIf="transcript.first('next-transcript')"
+         id="next-transcript-link">
+      <a rel="next"
+         [routerLink]="['..','transcript']" [queryParams]="{id: transcript.first('next-transcript').label, threadId: threadId}"
+         accesskey="n"
+         i18n-title title="Next">
+        <img src="{{imagesLocation}}/next.svg"
+             i18n-alt alt="Next"
+             i18n-title title="Next transcript in the episode">
+      </a>
+    </div>
+  </nav>
+  
+  <!-- media -->
+  <div *ngIf="selectedMedia" id="media" class="media">
+    <div *ngIf="selectedMedia.type == 'video'" class="media-type video">
+      <video id="video"
+             preload="auto" 
+             title="{{selectedMedia.nameWithoutSuffix}}"
+             controls
+             controlsList="nodownload"
+             (timeupdate)="mediaTimeUpdate($event);"
+             (play)="mediaPlay($event);"
+             (pause)="mediaPause($event);"
+             (error)="mediaError($event);"
+             >
+        <source src="{{selectedMedia.url}}"
+                type="{{selectedMedia.mimeType}}"/>
+        <track kind="captions"
+               src="{{baseUrl}}api/serialize/graphs?id={{transcript.id}}&mimeType=text/vtt&layerId=word"
+               srclang="{{transcript.first('transcript_language').label||'en'}}"
+               i18n-label label="Transcript"
+               default/>
+      </video>
+    </div>
+    <div *ngIf="selectedMedia.type == 'audio'" class="media-type audio">
+      <audio id="audio"
+             preload="auto" 
+             title="{{selectedMedia.nameWithoutSuffix}}"
+             controls
+             controlsList="nodownload"
+             (timeupdate)="mediaTimeUpdate($event);"
+             (play)="mediaPlay($event);"
+             (pause)="mediaPause($event);"
+             (error)="mediaError($event);"
+             >
+        <source src="{{selectedMedia.url}}"
+                type="{{selectedMedia.mimeType}}">
+      </audio>
+    </div>
+    <div *ngIf="selectedMedia.type == 'image'" class="media-type image">
+      <a id="img"
+         href="{{selectedMedia.url}}"
+         target="image"
+         title="{{selectedMedia.name}}">
+        <img src="{{selectedMedia.url}}" alt="{{selectedMedia.name}}">
+      </a>
+    </div>
+  </div>
+  
+  <!-- transcript... -->
+  <div id="temporal-blocks" [class.loading]="loading">
+    <div *ngFor="let block of temporalBlocks"
+         [ngClass]="{ 'block': true, 'consecutive': block.consecutive, 'simultaneous': !block.consecutive}">
+      <div *ngFor="let utterance of block.utterances"
+           id="{{utterance.id}}"
+           [attr.turn-id]="utterance.parentId"
+           [class.utterance]="true"
+           [class.main-participant]="utterance.first('participant').first('main_participant')"
+           [class.highlight]="utterance.id == highlitId"
+           [class.playing]="player && !player.paused && playingId.includes(utterance.id)"
+           [class.played]="previousPlayingId.includes(utterance.id)"
+           title="{{utterance.label}}: {{utterance.start.offset | number:'1.1-4'}}-{{utterance.end.offset | number:'1.1-4'}} ({{utterance.duration() | number:'1.1-4'}}s)">
+        <legend class="participant">{{utterance.label}}<span class="colon">:</span></legend>
+        <a id="{{utterance.startId}}" class="anchor"></a>
+        <div *ngIf="selectedMedia"
+             class="play-button" i18n-title title="Play this utterance">
+          <img src="{{imagesLocation}}/play.svg" alt="▶" (click)="playSpan(utterance);">
+        </div>
+        <div class="words">
+          <div *ngIf="words == null" class="words-loading">&nbsp;</div>
+          <!-- no word token, but leave a space for it -->
+          <span class="layer"><span class="annotation">&nbsp;</span></span>
+          <span *ngFor="let word of utterance.all('word')"
+                class="word" id="{{word.id}}">
+            <a id="{{word.startId}}" class="anchor"></a>
+            <span class="token">
+              <!-- word token -->
+              <span class="layer layer-{{word.layerId}}"
+                    [class.highlight]="word.id == highlitId"
+                    [class.match]="word.id != highlitId && matchTokens[word.id]"
+                    [attr.title]="matchTokens[word.id]?'Result '+matchTokens[word.id]:null">
+                <span id="{{word.id}}" class="annotation word-annotation">{{word.label}} </span>
+              </span>
+            </span>
+          </span>
+        </div>
+        <a *ngIf="utterance.last('word')"
+           id="{{utterance.last('word').endId}}" class="anchor"></a>
+      </div>
+    </div>
+  </div>
+</div>
