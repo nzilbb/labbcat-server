@@ -22,4 +22,10 @@ then
     fi
     rm -rf $LOCAL_LABBCAT/admin/user-interface/*
     cp -r user-interface/target/labbcat-admin/browser/* $LOCAL_LABBCAT/admin/user-interface/
+    
+    if [ ! -d $LOCAL_LABBCAT/explore/user-interface ]; then
+        mkdir -p $LOCAL_LABBCAT/explore/user-interface;
+    fi
+    rm -rf $LOCAL_LABBCAT/explore/user-interface/*
+    cp -r user-interface/target/labbcat-explore/browser/* $LOCAL_LABBCAT/explore/user-interface/
 fi

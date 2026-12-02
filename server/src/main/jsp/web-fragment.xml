@@ -259,5 +259,18 @@
     <servlet-name>api/default</servlet-name>
     <url-pattern>/ui/*</url-pattern>
   </servlet-mapping-->
+  <servlet><servlet-name>explore.jsp</servlet-name><jsp-file>/jsp/explore.jsp</jsp-file></servlet>
+  <servlet-mapping>
+    <servlet-name>explore.jsp</servlet-name>
+    <url-pattern>/explore</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>explore.jsp</servlet-name>
+    <url-pattern>/explore/</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>explore.jsp</servlet-name>
+    <url-pattern>/explore/transcript</url-pattern>
+  </servlet-mapping>
 
 </web-fragment>

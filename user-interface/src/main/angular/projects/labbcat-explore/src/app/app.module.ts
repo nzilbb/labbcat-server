@@ -25,10 +25,9 @@ import { TranscriptComponent } from './transcript/transcript.component';
       HttpClientModule,
       RouterModule.forRoot([
           { path: '', component: HomeComponent },
-          { path: 'explore', component: HomeComponent },
           { path: 'login', component: LoginComponent },
           { path: 'login-error', component: LoginComponent },
-          { path: 'explore/transcript', component: TranscriptComponent },
+          { path: 'transcript', component: TranscriptComponent },
       ]), // TODO add { path: '**', component: PageNotFoundComponent }
       FormsModule,
       LabbcatCommonModule.forRoot(environment)

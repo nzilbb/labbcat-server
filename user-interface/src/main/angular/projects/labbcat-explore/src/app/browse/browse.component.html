@@ -1,13 +1,14 @@
 <h1 id="home-link">
-  <a [routerLink]="['/','explore']">
-    <img src="{{environment.imagesLocation}}/home.svg">
+  <a [routerLink]="['/']">
+    <img src="{{environment.imagesLocation}}/home.svg" alt="⌂">
     {{title}}
   </a>
 </h1>
 <div id="search">
   <input [(ngModel)]="query"
          [class.active]="query"
-         (keyup.enter)="search();">
+         (keyup.enter)="search();"
+         i18n-title title="Text to search for">
   <lib-button id="clear-button"
               icon="⌫" img="delete.svg"
               i18n-title title="Clear search"
@@ -28,19 +29,24 @@
           [purgeHistoryIfInvalid]="false"
           (finished)="nextResultsPage()"></lib-task>
 <table *ngIf="!searching && matches && query" id="matches">
-  <caption *ngIf="matchCount == 0" i18n>There were no matching transcripts.</caption>
+  <caption *ngIf="matchCount == 0" i18n>There were no matches for your search.</caption>
+  <caption *ngIf="matchCount == 1" i18n>There was one match.</caption>
+  <caption *ngIf="matchCount > 1" i18n>There were {{matchCount}} matches.</caption>
   <tbody *ngIf="matchCount > 0">
-    <tr class="match" *ngFor="let match of matches">
-      <td class="before-match">{{match.BeforeMatch}}</td>
-      <td class="match-text">
-        <a [routerLink]="['/','explore','transcript']"
-           [queryParams]="{id: match.Transcript, threadId: threadId}"
-           [fragment]="matchHash(match)"
-           i18n-title title="Open transcript">{{match.Text}}</a></td>
-      <td class="after-match">{{match.AfterMatch}}</td>
-    </tr>
+    <ng-container *ngFor="let transcriptId of keys(matches)">
+      <tr class="transcript"><th colspan="3">{{transcriptId}}</th></tr>
+      <tr class="match" *ngFor="let match of matches[transcriptId]">
+        <td class="before-match">{{match.BeforeMatch}}</td>
+        <td class="match-text">
+          <a [routerLink]="['/','transcript']"
+             [queryParams]="{id: match.Transcript, threadId: threadId}"
+             [fragment]="matchHash(match)"
+             i18n-title title="Open transcript">{{match.Text}}</a></td>
+        <td class="after-match">{{match.AfterMatch}}</td>
+      </tr>
+    </ng-container>
   </tbody>
-  <tfoot *ngIf="matches && matches.length > 0 && matches.length < matchCount"><td>
+  <tfoot *ngIf="matches && matchesLoaded > 0 && matchesLoaded < matchCount"><td>
       <lib-button icon="..." img="ellipses.svg"
                   [processing]="loadingResults"
                   i18n-label label="More"
@@ -59,7 +65,7 @@
           <span class="transcript-count" i18n-title title="Number of transcripts in this collection"> ({{transcriptCount[corpusId]}} <span class="recordings" i18n="[N] recordings">recordings</span>)</span>
         </summary>
         <div class="transcript" *ngFor="let transcriptId of transcripts[corpusId]">
-          <a [routerLink]="['/','explore','transcript']"
+          <a [routerLink]="['/','transcript']"
              [queryParams]="{id: transcriptId}"
              i18n-title title="Open transcript/recording">
             <img src="{{environment.imagesLocation}}/document.svg">

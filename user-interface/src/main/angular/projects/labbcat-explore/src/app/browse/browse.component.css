@@ -73,3 +73,6 @@ details[open] summary {
 .after-match {
     text-align: left;
 }
+th {
+    text-align: left;
+}

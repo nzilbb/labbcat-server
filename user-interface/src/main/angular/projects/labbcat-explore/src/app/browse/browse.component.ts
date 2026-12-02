@@ -22,7 +22,8 @@ export class BrowseComponent {
     loadingResults = false;
     resultsPage: number;
     matchCount: number;
-    matches: Match[];
+    matchesLoaded: number;
+    matches: { [transcriptId: string] : Match[] };
     constructor(
         private labbcatService: LabbcatService,
         private messageService: MessageService,
@@ -107,7 +108,8 @@ export class BrowseComponent {
                 this.threadId = result.threadId;
                 this.searching = true;
                 this.resultsPage = -1;
-                this.matches = []
+                this.matches = {}
+                this.matchesLoaded = 0;
         });
     }
     
@@ -122,7 +124,11 @@ export class BrowseComponent {
                 if (messages) messages.forEach(m => this.messageService.info(m));
                 this.matchCount = results.matchCount;
                 for (let match of results.matches) {
-                    this.matches.push(match as Match);
+                    if (!(match.Transcript in this.matches)) {
+                        this.matches[match.Transcript] = [];
+                    }
+                    this.matches[match.Transcript].push(match as Match);
+                    this.matchesLoaded++;
                 } // next match
             });
     }
@@ -144,5 +150,9 @@ export class BrowseComponent {
                 .replace(/;.*/,""); // remove everything after ;
         }
         return hash;
+    }
+
+    keys(o: object): string[] {
+        return Object.keys(o);
     }
 }

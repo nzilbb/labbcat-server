@@ -83,6 +83,12 @@
             <goals><goal>npm</goal></goals>
             <configuration><arguments>run build-labbcat-admin</arguments></configuration>
           </execution>
+          <execution>
+            <id>user-interface-explore</id>
+            <phase>compile</phase>
+            <goals><goal>npm</goal></goals>
+            <configuration><arguments>run build-labbcat-explore</arguments></configuration>
+          </execution>
         </executions>        
       </plugin>
       
