@@ -3,6 +3,7 @@ export interface User {
     email: string;
     resetPassword: boolean;
     roles: string[];
+    canLogout: boolean;
     
     _cantDelete: string;
     _changed: boolean;

@@ -9,6 +9,13 @@
   <article>
     <router-outlet></router-outlet>
   </article>
-  <aside><!-- user info --></aside>
+  <aside><div id="user" *ngIf="user && user.user">
+      <a *ngIf="user.canLogout" class="logout"
+         [href]="baseUrl+'logout'"
+         i18n-title title="Logout">
+        <img [src]="imagesLocation+'/account-logout.svg'" alt="←]">
+      </a>
+      <span class="user-name">{{user.user}}</span>
+  </div></aside>
 </div>
 <footer innerHTML="{{footer}}"></footer>

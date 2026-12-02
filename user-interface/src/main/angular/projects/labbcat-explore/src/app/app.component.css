@@ -1,0 +1,10 @@
+#user {
+    display: flex;
+    flex-direction: row;
+}
+.logout img {
+    height: 16px;
+    width: 16px;
+    padding-right: 3px;
+    vertical-align: middle;
+}

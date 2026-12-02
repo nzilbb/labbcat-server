@@ -5,19 +5,19 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../environments/environment';
 import { Router, NavigationEnd } from '@angular/router';
 import { Title } from '@angular/platform-browser';
-import { LabbcatService } from 'labbcat-common';
+import { LabbcatService, User } from 'labbcat-common';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent {
-    // TODO for now the production environment uses individual components hosted inside
-    // TODO the classic, and so we don't want header/footer, because the host page
-    // TODO already has them 
-    title = "";
+export class AppComponent implements OnInit {
+    user : User;
     production = environment.production;
+    baseUrl = environment.baseUrl;
+    imagesLocation = environment.imagesLocation;
+    title = "";
     header = "";
     footer = "";
     constructor(
@@ -31,8 +31,8 @@ export class AppComponent {
                 // get header and footer
                 // this.http.get(`${environment.baseUrl}/header`, {responseType: "text"})
                 //     .subscribe((html) => this.header = html);
-                // this.http.get(`${environment.baseUrl}/footer`, {responseType: "text"})
-                //     .subscribe((html) => this.footer = html);
+                this.http.get(`${environment.baseUrl}/footer`, {responseType: "text"})
+                     .subscribe((html) => this.footer = html);
                 // publish page changes, so the page header can update help links 
                 window.postMessage({
                     app: "labbcat-explore",
@@ -66,8 +66,18 @@ export class AppComponent {
     }
 
     ngOnInit(): void {
+        this.readUserInfo();
     }
-
+    
+    readUserInfo() : Promise<void> {
+        return new Promise((resolve, reject) => {
+            this.labbcatService.labbcat.getUserInfo((user, errors, messages) => {
+                this.user = user as User;
+                resolve();
+            });
+        });
+    }
+    
     setPageTitle(pageTitle: string) {
         if (!this.title) {
             setTimeout(()=>{ // wait for the corpus title to come in

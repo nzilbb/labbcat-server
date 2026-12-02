@@ -459,6 +459,7 @@
             "aot": true,
             "assets": [
               "projects/labbcat-explore/src/favicon.ico",
+              "projects/labbcat-explore/src/favicon.svg",
               "projects/labbcat-explore/src/assets"
             ],
             "styles": [
@@ -523,6 +524,7 @@
             "karmaConfig": "projects/labbcat-explore/karma.conf.js",
             "assets": [
               "projects/labbcat-explore/src/favicon.ico",
+              "projects/labbcat-explore/src/favicon.svg",
               "projects/labbcat-explore/src/assets"
             ],
             "styles": [

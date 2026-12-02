@@ -30,6 +30,9 @@ details[open] summary {
     cursor: zoom-out;
 }
 
+.transcript {
+    white-space: nowrap;
+}
 .transcript, .more {
     margin-left: 20px;
 }
