@@ -71,6 +71,8 @@ export class LayerCheckboxesComponent implements OnInit {
     @Input() segment: boolean;
     /** Layer styles - key is the layerId, value is the CSS style definition for the layer */
     @Input() styles: { [key: string] : any };
+    /** Layer background colors - key is the layerId, value is the color */
+    @Input() backgroundColors: { [key: string] : string };
     /** Annotation counts - key is the layerId, value is the number of annotations (e.g. in a transcript) */
     @Input() annotationCounts: { [key: string] : any };
     /** Input list of IDs of layers whose checkbox should be disabled */
@@ -123,6 +125,7 @@ export class LayerCheckboxesComponent implements OnInit {
         if (this.word) this.scopeCount++;
         if (this.segment) this.scopeCount++;
         if (!this.styles) this.styles = {};
+        if (!this.backgroundColors) this.backgroundColors = {};
         if (!this.disabled) this.disabled = [];
         if (!this.excludeOptionsForLayerId) this.excludeOptionsForLayerId = [];
         if (!this.annotationCounts) this.annotationCounts = {};

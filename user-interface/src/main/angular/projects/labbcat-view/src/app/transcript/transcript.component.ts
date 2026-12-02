@@ -17,6 +17,7 @@ export class TranscriptComponent implements OnInit {
     
     schema : any;
     layerStyles : { [key: string] : any };
+    layerBackgroundColors : { [key: string] : string };
     layerCounts : { [key: string] : any };
     user : User;
     baseUrl : string;
@@ -87,6 +88,7 @@ export class TranscriptComponent implements OnInit {
         this.interpretedRaw = {};
         this.verticalPeersUnderline = {};
         this.layerStyles = {};
+        this.layerBackgroundColors = {};
         this.categoryLabels = [];
         this.layerCounts = {};
         this.playingId = [];
@@ -515,6 +517,7 @@ export class TranscriptComponent implements OnInit {
                     // a temporal layer
                     if (!this.selectedLayerIds.includes(l)) { // not ticked
                         this.layerStyles[l] = { color: "silver" };
+                        this.layerBackgroundColors[l] = "#ffffff";
                     }
                     this.labbcatService.labbcat.countAnnotations(
                         this.transcript.id, l, (count, errors, messages) => {
@@ -850,10 +853,8 @@ export class TranscriptComponent implements OnInit {
                 layer.parent = this.transcript.schema.layers[layer.parentId];
                 [layer.colour, layer.backgroundColour] = this.stringToColour(layerId);
                 this.layerStyles[layerId] = {
-                    color: layer.colour,
-                    borderColour: layer.colour,
-                    backgroundColor: layer.backgroundColour
-                };
+                    color: layer.colour, borderColour: layer.colour };
+                this.layerBackgroundColors[layerId] = layer.backgroundColour;
 
                 // load annotations
                 this.labbcatService.labbcat.getAnnotations(
@@ -870,6 +871,7 @@ export class TranscriptComponent implements OnInit {
                                 });
                                 if (messages.includes("There are no annotations.")) {
                                     this.layerStyles[layerId] = { color: "silver" };
+                                    this.layerBackgroundColors[layerId] = "#ffffff";
                                 }
                             }
                         }

@@ -281,6 +281,7 @@
           excludeMainParticipant="true" excludeTurn="true" excludeUtterance="true" excludeWord="true"
           category="true"
           [styles]="layerStyles"
+          [backgroundColors]="layerBackgroundColors"
           [interpretedRaw]="interpretedRaw"
           [verticalPeersUnderline]="verticalPeersUnderline"
           [selected]="selectedLayerIds"
@@ -370,6 +371,7 @@
               class="layer-id"
               [title]="schema.layers[layerId].description"
               [style]="layerStyles[layerId]"
+              [style.backgroundColor]="transcript.schema.layers[layerId].backgroundColour"
               >{{layerId}}</span>):
             <ul>
               <li *ngFor="let serializer of serializers"
