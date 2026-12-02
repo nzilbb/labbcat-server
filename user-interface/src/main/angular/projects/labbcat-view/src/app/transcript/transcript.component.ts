@@ -1,5 +1,6 @@
 import { Component, OnInit, Inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { APCAcontrast, sRGBtoY } from 'apca-w3';
 
 import { SerializationDescriptor } from '../serialization-descriptor';
 import { PraatService } from '../praat.service';
@@ -847,9 +848,12 @@ export class TranscriptComponent implements OnInit {
                 const layer = this.schema.layers[layerId];
                 this.transcript.schema.layers[layerId] = layer;
                 layer.parent = this.transcript.schema.layers[layer.parentId];
-                layer.colour = this.stringToColour(layerId);
+                [layer.colour, layer.backgroundColour] = this.stringToColour(layerId);
                 this.layerStyles[layerId] = {
-                    color : layer.colour, borderColour: layer.colour };
+                    color: layer.colour,
+                    borderColour: layer.colour,
+                    backgroundColor: layer.backgroundColour
+                };
 
                 // load annotations
                 this.labbcatService.labbcat.getAnnotations(
@@ -1079,17 +1083,26 @@ export class TranscriptComponent implements OnInit {
     }
     
     // https://stackoverflow.com/questions/3426404/create-a-hexadecimal-colour-based-on-a-string-with-javascript#16348977
-    stringToColour(str : string) : string {
+    stringToColour(str : string) : [string, string] {
         var hash = 0;
         for (var i = 0; i < str.length; i++) {
             hash = str.charCodeAt(i) + ((hash << 5) - hash);
         }
         var colour = '#';
+        var rgb = [];
         for (var i = 0; i < 3; i++) {
             var value = (hash >> (i * 8)) & 0xFF;
             colour += ('00' + value.toString(16)).substr(-2);
+            rgb.push(value);
         }
-        return colour;
+        // APCA contrast (https://github.com/Myndex/apca-w3/)
+        const contrastWhite = APCAcontrast(sRGBtoY([...rgb, 1.0]), sRGBtoY([255, 255, 255, 1.0]));
+        const contrastDark = Math.abs(APCAcontrast(sRGBtoY([...rgb, 1.0]), sRGBtoY([34, 34, 34, 1.0])));
+        const backgroundColour = contrastWhite > contrastDark ? "#ffffff" : "#222222";
+        if (Math.max(contrastWhite, contrastDark) < 60) {
+            console.log("low contrast for " + str + ": " + Math.max(contrastWhite, contrastDark).toFixed(1));
+        }
+        return [colour, backgroundColour];
     }
 
     renderLabel(annotation: Annotation) : string {

@@ -238,7 +238,7 @@ nav, nav > div {
     text-decoration: underline;
 }
 .segment .annotation {
-    margin-right: 0.25ch;
+    padding-right: 0.25ch;
 }
 .annotation lib-small-button.create, .annotation lib-small-button.edit {
     opacity: 0;
@@ -259,7 +259,7 @@ nav, nav > div {
 }
 
 .word-annotation {
-    margin-right: 0.5ch;
+    padding-right: 0.5ch;
 }
 .utterance-editor {
     display: flex;
@@ -424,7 +424,7 @@ nav, nav > div {
     min-width: 10em;
 }
 #export .layer-id:not(:last-of-type):not(.no-pad) {
-    padding-right: 0.5em;
+    margin-right: 0.5em;
 }
 /* Media */
 

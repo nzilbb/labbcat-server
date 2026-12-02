@@ -517,7 +517,8 @@
                       [class.highlight]="annotation.id == highlitId"
                       [ngClass]="{ 'annotation' : true, 'first' : true, 'during' : true, 'last' : utterance.endId == annotation.endId, 'utterance-tag' : true }"
                       title="{{l}}: {{annotation.label}}"
-                      ><label>
+                      ><label
+                        [style.backgroundColor]="transcript.schema.layers[l].backgroundColour">
                     <ng-container [ngSwitch]="true">
                       <a *ngSwitchCase="annotation.layer.type == 'tree'"
                          class="tree" href="#{{annotation.id}}"
@@ -589,7 +590,8 @@
                         [class.highlight]="annotation.id == highlitId"
                         [ngClass]="{ 'annotation' : true, 'first' : true, 'during' : true, 'last' : true }"
                         title="{{l}}: {{annotation.label}}"
-                        ><label>
+                        ><label
+                          [style.backgroundColor]="transcript.schema.layers[l].backgroundColour">
                       <ng-container [ngSwitch]="true">
                         <a *ngSwitchCase="annotation.layer.type == 'tree'"
                            class="tree" href="#{{annotation.id}}"
@@ -662,6 +664,7 @@
                           title="{{l}}: {{annotation.label}}"
                           ><label
                              *ngIf="word == annotation.first('word') || word == utterance.first('word')"
+                             [style.backgroundColor]="transcript.schema.layers[l].backgroundColour"
                              [ngClass]="{'continued':word == utterance.first('word') && word != annotation.first('word')}">
                         <ng-container [ngSwitch]="true">
                           <a *ngSwitchCase="annotation.layer.type == 'tree'"
@@ -709,6 +712,7 @@
                       i18n-title="no annotation" title="{{l}}{{word.labels(l).length > 1 ? ' [' + word.labels(l).length + ']' : ''}}: {{(allowsVerticalPeers(transcript.schema.layers[l]) ? word.labels(l).toReversed().join(' ') : word.labels(l).join(' ')) || '(no annotation)'}}">
                   <span *ngFor="let annotation of word.all(l)"
                         id="{{annotation.id}}"
+                        [style.backgroundColor]="transcript.schema.layers[l].backgroundColour"
                         [class.highlight]="annotation.id == highlitId"
                         class="annotation word-annotation">
                     <ng-container *ngIf="!annotation._editing">
@@ -860,6 +864,7 @@
                   <span *ngFor="let annotation of word.all(l)"
                         id="{{annotation.id}}"
                         [class.highlight]="annotation.id == highlitId"
+                        [style.backgroundColor]="transcript.schema.layers[l].backgroundColour"
                         class="annotation">{{renderLabel(annotation)}}
                     <ng-container *ngIf="annotation.layer.type != 'ipa'">&nbsp;</ng-container></span>
                   <span [class.annotation]="word.all(l).length == 0">&nbsp;</span>
@@ -880,7 +885,8 @@
                         [class.highlight]="annotation.id == highlitId"
                         [ngClass]="{ 'annotation' : true, 'first' : true, 'during' : true, 'last' : true }"
                         title="{{l}}: {{annotation.label}}"
-                        ><label>
+                        ><label
+                          [style.backgroundColor]="transcript.schema.layers[l].backgroundColour">
                       <ng-container [ngSwitch]="true">
                         <a *ngSwitchCase="annotation.layer.type == 'tree'"
                            class="tree" href="#{{annotation.id}}"
