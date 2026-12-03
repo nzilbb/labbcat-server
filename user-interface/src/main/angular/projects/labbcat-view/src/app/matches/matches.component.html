@@ -80,9 +80,11 @@
         {{match.BeforeMatch}}
       </div>
       <div class="match-text match-transcript">
-        <a href="{{transcriptUrl}}?transcript={{match.Transcript | urlEncode}}&amp;threadId={{threadId}}#{{matchHash(match)}}"
-          i18n-title title="Open transcript"
-          target="{{match.Transcript}}">
+        <a [routerLink]="['..','transcript']"
+           [queryParams]="{id: match.Transcript, threadId: threadId}"
+           [fragment]="matchHash(match)"
+           i18n-title title="Open transcript"
+           target="{{match.Transcript}}">
           {{match.Text}}
         </a>
       </div>

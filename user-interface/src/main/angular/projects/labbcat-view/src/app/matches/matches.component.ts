@@ -30,7 +30,6 @@ export class MatchesComponent implements OnInit {
     threadId: string;
     task: Task;
     wordsContext: number;
-    transcriptUrl: string;
     pageLength = 20;
     pageNumber = 0;
     selectAll = true;
@@ -91,7 +90,6 @@ export class MatchesComponent implements OnInit {
     ngOnInit(): void {
         this.matches = [];
         if (!this.alreadySelected) this.alreadySelected = [];
-        this.transcriptUrl = this.labbcatService.labbcat.baseUrl + "transcript";
         this.readingMatches = true;
         this.route.queryParams.subscribe((params) => {
             this.threadId = params["threadId"];

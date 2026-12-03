@@ -119,7 +119,7 @@
         <lib-link *ngIf="(layer.type == 'string' || layer.type == 'ipa') && layer.id != 'orthography' && scope != 'phrase' && scope != 'span'"
                   i18n-title title="Valid labels"
                   img="tag.svg" icon="🏷"
-                  href="admin/layers/validLabels/{{layer.id}}"></lib-link>
+                  [routerLink]="['/','admin','layers','validLabels',layer.id]"></lib-link>
         <lib-link *ngIf="layer.layer_manager_id"
                   i18n-title title="Layer configuration"
                   img="wrench.svg" icon="🔧"

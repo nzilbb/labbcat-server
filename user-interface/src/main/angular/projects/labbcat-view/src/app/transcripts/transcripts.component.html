@@ -187,7 +187,9 @@
                 value="{{id}}"
                 [checked]="selectedIds.includes(id)"
                 (checkedChange)="selectedIds.includes(id)?selectedIds.splice(selectedIds.indexOf(id),1):selectedIds.push(id)"></lib-grouped-checkbox>
-              <a href="transcript?transcript={{id | urlEncode}}" title="{{id}}">{{id}}</a>
+              <a [routerLink]="['..','transcript']"
+                 [queryParams]="{id: id}"
+                 title="{{id}}">{{id}}</a>
             </span>
             <span class="attribute"
                   *ngIf="layer.id != schema.root.id && attributeValues[id]">
@@ -221,7 +223,8 @@
             <lib-link *ngIf="!user || !user.roles.includes('edit')"
                       i18n-title title="Attributes"
                       img="csv.svg" icon=",a,"
-                      href="transcript/attributes?id={{id | urlEncode}}"></lib-link>
+                      [routerLink]="['..','transcript','attributes']"
+                      [queryParams]="{id: id}"></lib-link>
           </td>
         </tr>
       </tbody>

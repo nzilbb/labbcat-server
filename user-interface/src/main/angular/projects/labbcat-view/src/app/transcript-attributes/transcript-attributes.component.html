@@ -7,7 +7,9 @@
 <nav>
   <div *ngIf="transcript && transcript['previous-transcript']"
        id="previous-transcript-link">
-    <a rel="prev" href="transcript/attributes?id={{transcript['previous-transcript'][0].label}}"
+    <a rel="prev"
+       [routerLink]="['..','attributes']"
+       [queryParams]="{id: transcript['previous-transcript'][0].label}"
        i18n-title title="Previous">
       <img src="{{imagesLocation}}/previous.svg"
            i18n-alt alt="Previous"
@@ -16,7 +18,9 @@
   </div>
   <div *ngIf="transcript && transcript['next-transcript']"
        id="next-transcript-link">
-    <a rel="next" href="transcript/attributes?id={{transcript['next-transcript'][0].label}}"
+    <a rel="next"
+       [routerLink]="['..','attributes']"
+       [queryParams]="{id: transcript['next-transcript'][0].label}"
        i18n-title title="Next">
       <img src="{{imagesLocation}}/next.svg"
            i18n-alt alt="Next"
@@ -86,7 +90,8 @@
 </div>
 <div *ngIf="transcript" class="links">
   <lib-link
-    href="{{baseUrl}}participants?participant_expression=labels(&quot;transcript&quot;).includes(&quot;{{id}}&quot;)&participants=Participants in {{id}}"
+    [routerLink]="['/','participants']"
+    [queryParams]="{participant_expression: 'labels(\'transcript\').includes(\''+id+'\')', participants: 'Participants in '+id}"
     img="people.svg" icon="👥"
     i18n-label label="Participants"
     i18n-title title="List participant that are included in this transcript"></lib-link>

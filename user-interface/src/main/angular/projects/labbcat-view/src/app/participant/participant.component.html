@@ -65,7 +65,8 @@
     i18n-label label="Transcripts"
     i18n-title title="List transcripts that include this participant"></lib-link>
   <lib-link
-    href="{{baseUrl}}allUtterances?id={{participant.label}}"
+    [routerLink]="['..','allUtterances']"
+    [queryParams]="{id: participant.label}"
     img="all-utterances.svg" icon="“"
     i18n-label label="All Utterances"
     i18n-title title="List all utterances by these participants"
