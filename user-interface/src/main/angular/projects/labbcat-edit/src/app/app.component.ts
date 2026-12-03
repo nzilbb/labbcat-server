@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { environment } from '../environments/environment';
 import { Router, NavigationEnd } from '@angular/router';
 import { Title } from '@angular/platform-browser';
@@ -12,14 +13,19 @@ import { LabbcatService } from 'labbcat-common';
 export class AppComponent {
     title = "";
     production = environment.production;
+    footer = "";
     searchHistoryThreads: string[];
     constructor(
         private router: Router,
         private titleService: Title,
-        private labbcatService: LabbcatService
+        private labbcatService: LabbcatService,
+        private http: HttpClient
     ) {
         router.events.subscribe((event) => {
             if (event instanceof NavigationEnd) {
+                // get footer
+                this.http.get(`${environment.baseUrl}/footer`, {responseType: "text"})
+                    .subscribe((html) => this.footer = html);
                 // publish page changes, so the page header can update help links 
                 window.postMessage({
                     app: "labbcat-edit",

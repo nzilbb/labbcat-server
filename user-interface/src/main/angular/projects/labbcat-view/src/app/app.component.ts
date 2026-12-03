@@ -29,11 +29,9 @@ export class AppComponent {
     ) {
         router.events.subscribe((event) => {
             if (event instanceof NavigationEnd) {
-                // get header and footer
-                // this.http.get(`${environment.baseUrl}/header`, {responseType: "text"})
-                //     .subscribe((html) => this.header = html);
-                // this.http.get(`${environment.baseUrl}/footer`, {responseType: "text"})
-                //     .subscribe((html) => this.footer = html);
+                // get footer
+                this.http.get(`${environment.baseUrl}/footer`, {responseType: "text"})
+                    .subscribe((html) => this.footer = html);
                 // publish page changes, so the page header can update help links 
                 window.postMessage({
                     app: "labbcat-view",

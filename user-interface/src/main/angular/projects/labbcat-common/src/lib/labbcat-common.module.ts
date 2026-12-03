@@ -23,6 +23,7 @@ import { PaginationComponent } from './pagination/pagination.component';
 import { DurationPipe } from './duration.pipe';
 import { ValidLabelHelperComponent } from './valid-label-helper/valid-label-helper.component';
 import { InputRegexpComponent } from './input-regexp/input-regexp.component';
+import { MainMenuComponent } from './main-menu/main-menu.component';
 
 @NgModule({
     declarations: [
@@ -46,7 +47,8 @@ import { InputRegexpComponent } from './input-regexp/input-regexp.component';
         PaginationComponent,
         DurationPipe,
         ValidLabelHelperComponent,
-        InputRegexpComponent
+        InputRegexpComponent,
+        MainMenuComponent
     ],
     imports: [
         RouterModule, CommonModule, FormsModule
@@ -72,7 +74,8 @@ import { InputRegexpComponent } from './input-regexp/input-regexp.component';
         LayerFilterComponent,
         PaginationComponent,
         DurationPipe,
-        InputRegexpComponent
+        InputRegexpComponent,
+        MainMenuComponent
     ]
 })
 export class LabbcatCommonModule {

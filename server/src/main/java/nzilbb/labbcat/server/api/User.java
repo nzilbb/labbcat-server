@@ -80,41 +80,47 @@ public class User extends APIRequestHandler {
    * <p> This returns information about the current user - their ID and the roles they have.
    * @param jsonOut A JSON generator for writing the response to.
    */
-  public void get(JsonGenerator jsonOut) {      
-    startResult(jsonOut, false);
-    String user = context.getUser();
-    if (user != null) {
-      jsonOut.write("user", user);
-      if (Boolean.TRUE.equals(context.getSessionAttribute("canLogout"))) {
-        jsonOut.write("canLogout", true);
-      }
-    }
-    jsonOut.writeStartArray("roles");
+  public void get(JsonGenerator jsonOut) {
     try {
-      if (user == null) {
-        if ("none".equals(context.getSessionAttribute("security"))) { // no auth configured
-          // only grant roles if we're sure there's no authentication
-          // (as opposed to a protected system that they're not logged in to)
-          jsonOut
-            .write("view")
-            .write("edit")
-            .write("admin");
+      try(Connection db = newConnection()) {
+        // ensure "auth" etc. are set
+        context.isUserInRole("view", db);
+        startResult(jsonOut, false);
+        String user = context.getUser();
+        if (user != null) {
+          jsonOut.write("user", user);
+          if (Boolean.TRUE.equals(context.getSessionAttribute("canLogout"))) {
+            jsonOut.write("canLogout", true);
+          }
+          if ("JDBCRealm".equals(context.getSessionAttribute("security")) // DB-based users
+              && !"demo".equals(user)) { // but not the demo user
+            jsonOut.write("canChangePassword", true);
+          }
         }
-      } else { // user is set
-        Connection db = newConnection();
-        PreparedStatement sqlUserGroups = db.prepareStatement(
-          "SELECT role_id FROM role WHERE user_id = ?");
-        sqlUserGroups.setString(1, user);
-        ResultSet rstUserGroups = sqlUserGroups.executeQuery();
-        while (rstUserGroups.next()) {
-          jsonOut.write(rstUserGroups.getString("role_id"));
-        } // next group
-        rstUserGroups.close();
-        sqlUserGroups.close();
-        db.close();
-      }
-      jsonOut.writeEnd(); // array
-      endSuccessResult(jsonOut, null);
+        jsonOut.writeStartArray("roles");
+        if (user == null) {
+          if ("none".equals(context.getSessionAttribute("security"))) { // no auth configured
+            // only grant roles if we're sure there's no authentication
+            // (as opposed to a protected system that they're not logged in to)
+            jsonOut
+              .write("view")
+              .write("edit")
+              .write("admin");
+          }
+        } else { // user is set
+          PreparedStatement sqlUserGroups = db.prepareStatement(
+            "SELECT role_id FROM role WHERE user_id = ?");
+          sqlUserGroups.setString(1, user);
+          ResultSet rstUserGroups = sqlUserGroups.executeQuery();
+          while (rstUserGroups.next()) {
+            jsonOut.write(rstUserGroups.getString("role_id"));
+          } // next group
+          rstUserGroups.close();
+          sqlUserGroups.close();
+        }
+        jsonOut.writeEnd(); // array
+        endSuccessResult(jsonOut, null);
+      } // close db
     } catch(SQLException exception) {
       jsonOut.writeEnd(); // array
       System.err.println("api.User SQL ERROR: " + exception);

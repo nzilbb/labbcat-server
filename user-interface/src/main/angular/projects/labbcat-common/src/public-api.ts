@@ -29,6 +29,7 @@ export * from './lib/input-regexp/input-regexp.component';
 export * from './lib/disc-helper/disc-helper.component';
 export * from './lib/ipa-helper/ipa-helper.component';
 export * from './lib/valid-label-helper/valid-label-helper.component';
+export * from './lib/main-menu/main-menu.component';
 export * from './lib/about/about.component';
 export * from './lib/link/link.component';
 export * from './lib/login/login.component';

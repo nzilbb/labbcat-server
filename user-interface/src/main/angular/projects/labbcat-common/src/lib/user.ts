@@ -4,6 +4,7 @@ export interface User {
     resetPassword: boolean;
     roles: string[];
     canLogout: boolean;
+    canChangePassword: boolean;
     
     _cantDelete: string;
     _changed: boolean;

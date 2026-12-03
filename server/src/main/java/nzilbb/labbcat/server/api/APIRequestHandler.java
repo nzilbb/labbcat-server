@@ -123,10 +123,10 @@ public class APIRequestHandler {
    * @return A connected connection object
    * @throws Exception
    */
-  protected Connection newConnection()
+  public Connection newConnection()
     throws SQLException { 
     return context.getConnectionFactory().newConnection();
-  } // end of newDatabaseConnection()   
+  } // end of newConnection()   
      
   /**
    * Gets the value of the given system attribute.

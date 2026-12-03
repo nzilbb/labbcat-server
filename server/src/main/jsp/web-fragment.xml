@@ -200,7 +200,7 @@
 
   <servlet><servlet-name>api/admin/annotator.jsp</servlet-name><jsp-file>/jsp/api/admin/annotator.jsp</jsp-file></servlet>
   <servlet-mapping><servlet-name>api/admin/annotator.jsp</servlet-name><url-pattern>/api/admin/annotator/*</url-pattern></servlet-mapping>
-  <servlet-mapping><servlet-name>api/admin/annotator.jsp</servlet-name><url-pattern>/admin/annotator/*</url-pattern></servlet-mapping>
+  <!--servlet-mapping><servlet-name>api/admin/annotator.jsp</servlet-name><url-pattern>/admin/annotator/*</url-pattern></servlet-mapping-->
 
   <servlet><servlet-name>api/admin/serialization.jsp</servlet-name><jsp-file>/jsp/api/admin/serialization.jsp</jsp-file></servlet>
   <servlet-mapping><servlet-name>api/admin/serialization.jsp</servlet-name><url-pattern>/api/admin/serialization</url-pattern></servlet-mapping>
@@ -250,27 +250,100 @@
   <servlet-mapping><servlet-name>api/elicit/verify.jsp</servlet-name><url-pattern>/api/elicit/verify</url-pattern></servlet-mapping>
   
   <!-- Also map ui requests to their static resources, which are packed into the .jar -->
-  <!--servlet><servlet-name>ui.jsp</servlet-name><jsp-file>/jsp/ui.jsp</jsp-file></servlet>
+  <servlet><servlet-name>ui-view.jsp</servlet-name><jsp-file>/jsp/ui-view.jsp</jsp-file></servlet>
   <servlet-mapping>
-    <servlet-name>ui.jsp</servlet-name>
-    <url-pattern>/ui/en/search</url-pattern>
+    <servlet-name>ui-view.jsp</servlet-name>
+    <url-pattern>/</url-pattern>
+    <url-pattern>/login</url-pattern>
+    <url-pattern>/license</url-pattern>
+    <url-pattern>/version</url-pattern>
+    <url-pattern>/credits</url-pattern>
+    <url-pattern>/statistics</url-pattern>
+    <url-pattern>/password</url-pattern>
+    <url-pattern>/search</url-pattern>
+    <url-pattern>/matches</url-pattern>
+    <url-pattern>/matches/upload</url-pattern>
+    <url-pattern>/praat</url-pattern>
+    <url-pattern>/annotation/intervals</url-pattern>
+    <url-pattern>/participants</url-pattern>
+    <url-pattern>/participant</url-pattern>
+    <url-pattern>/transcripts</url-pattern>
+    <url-pattern>/transcript/attributes</url-pattern>
+    <url-pattern>/allUtterances</url-pattern>
+    <url-pattern>/all-utterances</url-pattern>
+    <url-pattern>/transcript</url-pattern>
+    <url-pattern>/text</url-pattern>
+    <url-pattern>/extract</url-pattern>
+    <url-pattern>/dictionaries</url-pattern>
+    <url-pattern>/dictionary</url-pattern>
+    <url-pattern>/corpus</url-pattern>
+    <url-pattern>/corpus/*</url-pattern>
+    <url-pattern>/tasks</url-pattern>
+    <url-pattern>/task</url-pattern>
+    <url-pattern>/task/*</url-pattern>
+    <url-pattern>/tree</url-pattern>
+    <url-pattern>/episode/documents</url-pattern>
   </servlet-mapping>
+  <servlet><servlet-name>ui-explore.jsp</servlet-name><jsp-file>/jsp/ui-explore.jsp</jsp-file></servlet>
   <servlet-mapping>
-    <servlet-name>api/default</servlet-name>
-    <url-pattern>/ui/*</url-pattern>
-  </servlet-mapping-->
-  <servlet><servlet-name>explore.jsp</servlet-name><jsp-file>/jsp/explore.jsp</jsp-file></servlet>
-  <servlet-mapping>
-    <servlet-name>explore.jsp</servlet-name>
+    <servlet-name>ui-explore.jsp</servlet-name>
     <url-pattern>/explore</url-pattern>
-  </servlet-mapping>
-  <servlet-mapping>
-    <servlet-name>explore.jsp</servlet-name>
     <url-pattern>/explore/</url-pattern>
-  </servlet-mapping>
-  <servlet-mapping>
-    <servlet-name>explore.jsp</servlet-name>
     <url-pattern>/explore/transcript</url-pattern>
+  </servlet-mapping>
+  <servlet><servlet-name>ui-edit.jsp</servlet-name><jsp-file>/jsp/ui-edit.jsp</jsp-file></servlet>
+  <servlet-mapping>
+    <servlet-name>ui-edit.jsp</servlet-name>
+    <url-pattern>/edit/missingAnnotations</url-pattern>
+    <url-pattern>/edit/participant</url-pattern>
+    <url-pattern>/edit/transcript/attributes</url-pattern>
+    <url-pattern>/edit/transcript/media</url-pattern>
+    <url-pattern>/edit/transcript/upload</url-pattern>
+    <url-pattern>/edit/fragment/upload</url-pattern>
+    <url-pattern>/edit/episode/documents</url-pattern>
+    <url-pattern>/edit/upload</url-pattern>
+    <url-pattern>/edit/participants/attributes/upload</url-pattern>
+    <url-pattern>/edit/transcripts/attributes/upload</url-pattern>
+    <url-pattern>/edit/annotations/upload</url-pattern>
+    <url-pattern>/edit/transcripts/layers/regenerate</url-pattern>
+    <url-pattern>/edit/participants/layers/regenerate</url-pattern>
+    <url-pattern>/edit/participants/merge</url-pattern>
+  </servlet-mapping>
+  <servlet><servlet-name>ui-admin.jsp</servlet-name><jsp-file>/jsp/ui-admin.jsp</jsp-file></servlet>
+  <servlet-mapping>
+    <servlet-name>ui-admin.jsp</servlet-name>
+    <url-pattern>/admin/task</url-pattern>
+    <url-pattern>/admin/utilities</url-pattern>
+    <url-pattern>/admin/transcriptTypes</url-pattern>
+    <url-pattern>/admin/corpora</url-pattern>
+    <url-pattern>/admin/episodes</url-pattern>
+    <url-pattern>/admin/projects</url-pattern>
+    <url-pattern>/admin/tracks</url-pattern>
+    <url-pattern>/admin/users</url-pattern>
+    <url-pattern>/admin/users/*</url-pattern>
+    <url-pattern>/admin/roles</url-pattern>
+    <url-pattern>/admin/roles/*</url-pattern>
+    <url-pattern>/admin/attributes</url-pattern>
+    <url-pattern>/admin/annotator</url-pattern>
+    <url-pattern>/admin/annotator/*</url-pattern>
+    <url-pattern>/admin/annotators</url-pattern>
+    <url-pattern>/admin/layers/validLabels/*</url-pattern>
+    <url-pattern>/admin/layers/validLabels</url-pattern>
+    <url-pattern>/admin/layers/*</url-pattern>
+    <url-pattern>/admin/attributes/*</url-pattern>
+    <url-pattern>/admin/categories/*</url-pattern>
+    <url-pattern>/admin/dashboard/*</url-pattern>
+    <url-pattern>/admin/agreement</url-pattern>
+    <url-pattern>/admin/formatters</url-pattern>
+    <url-pattern>/admin/upgrade</url-pattern>
+    <url-pattern>/admin/export</url-pattern>
+    <url-pattern>/admin/tasks</url-pattern>
+    <url-pattern>/admin/task/resources/*</url-pattern>
+    <url-pattern>/admin/task/attributes/*</url-pattern>
+    <url-pattern>/admin/task/steps/*</url-pattern>
+    <url-pattern>/admin/task/options/*</url-pattern>
+    <url-pattern>/admin/task/validation/*</url-pattern>
+    <url-pattern>/admin/task/reminders/*</url-pattern>
   </servlet-mapping>
 
 </web-fragment>

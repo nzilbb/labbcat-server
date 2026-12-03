@@ -118,9 +118,6 @@ article h1 {
     font-weight: normal;
 }
 
-app-root footer, app-root header { color: var(--theme-text-color); }
-app-root footer a, app-root header a { color: var(--theme-text-color); text-decoration: none; }
-
 /* Layout */
 app-root, #main { display: flex; flex-direction: column; min-width: 80vw; }
 app-root article, app-root nav, app-root aside { order: 0; }
@@ -359,6 +356,12 @@ progress, div.progress_container, div.progress {
 }
 
 /* Styles to undo legacy stylesheet stuff - TODO remove this when no longer necessary */
+
+body {
+  font-family: Atkinson-Hyperlegible, verdana, arial, helvetica, sans-serif;
+}
+a { text-decoration: none; color: var(--theme-text-color); }
+a:hover { text-decoration: underline; color: gray; }
 span.label:after {
     content: '';
 }
@@ -564,7 +567,7 @@ lib-pagination .current {
 
 /* Layout on wider screens */
 @media all and (min-width: 640px) {
-    app-root nav { min-height: 100px; max-width: min-content; }
+    /* app-root nav { min-height: 100px; max-width: min-content; } */
     app-root aside { max-width: min-content; }
 
     /* Process with Praat background image URL here to ensure it works from the server */

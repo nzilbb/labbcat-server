@@ -134,11 +134,6 @@ app-admin-menu {
     }
 }
 
-app-root footer {
-    color: var(--theme-text-color);
-    & a { color: var(--theme-text-color); text-decoration: none; }
-}
-
 /* Layout */
 app-root, #main { display: flex; flex-direction: column; }
 app-root article, app-root nav, app-root aside { order: 0; }
@@ -246,6 +241,12 @@ lib-wait {
 }
 
 /* Copied styles from legacy stylesheet - TODO revise these when migration complete */
+body {
+  font-family: Atkinson-Hyperlegible, verdana, arial, helvetica, sans-serif;
+}
+a { text-decoration: none; color: var(--theme-text-color); }
+a:hover { text-decoration: underline; color: gray; }
+
 button {
     white-space: nowrap;
     padding: 0px;
@@ -375,7 +376,7 @@ lib-task {
 
 /* Layout on wider screens */
 @media all and (min-width: 640px) {
-    app-root nav { min-height: 100px; max-width: min-content; }
+    /* app-root nav { min-height: 100px; max-width: min-content; } */
     app-root aside { max-width: min-content; }
     app-admin-menu li:first-child { border-top: 1px solid var(--theme-text-color); }
     app-admin-menu li { border-left: 1px solid var(--theme-text-color); }

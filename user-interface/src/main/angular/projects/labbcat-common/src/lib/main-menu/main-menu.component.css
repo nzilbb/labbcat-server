@@ -1,0 +1,26 @@
+nav {
+    width: 98%;
+    padding: 0px;
+    margin-left: 10px;
+    margin-right: 10px;
+    font-size: 0.74em;
+}
+
+nav {
+    text-align: center;
+    font-size: 11pt;
+}
+nav ul.menu_items {
+    margin: 0px;
+}
+nav ul.menu_items li {
+    display: inline-block;
+    white-space: nowrap;
+    padding: 0px;
+}
+nav ul.menu_items li:after { content: '-'; padding-left: 3px; padding-right: 3px; }
+nav ul.menu_items li:last-child:after { content: ''; }
+nav ul.menu_items li.help_item:after { content: ''; }
+nav ul.menu_items li.user_link:before { content: '['; }
+nav ul.menu_items li.user_link:after { content: ']'; }
+

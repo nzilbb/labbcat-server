@@ -1,10 +1,10 @@
 <header>
-  <h1 *ngIf="!production">{{ title }}</h1>
-  <lib-messages></lib-messages>
   <app-activity></app-activity>
+  <lib-main-menu></lib-main-menu>
 </header>
+<aside id="messages"><lib-messages></lib-messages></aside>
 <div id="main">
-  <nav>
+  <nav *ngIf="!production">
     <app-admin-menu></app-admin-menu>
   </nav>
   <article>
@@ -21,4 +21,4 @@
     (historyPurged)="purgeHistory($event)"
     ></lib-task>
 </div>
-<footer *ngIf="!production"><a [routerLink]="['/about']">Copyright &copy; 2020-2026 NZILBB</a></footer>
+<footer innerHTML="{{footer}}"></footer>
