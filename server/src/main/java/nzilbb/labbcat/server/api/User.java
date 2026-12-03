@@ -85,15 +85,22 @@ public class User extends APIRequestHandler {
     String user = context.getUser();
     if (user != null) {
       jsonOut.write("user", user);
+      if (Boolean.TRUE.equals(context.getSessionAttribute("canLogout"))) {
+        jsonOut.write("canLogout", true);
+      }
     }
     jsonOut.writeStartArray("roles");
     try {
-      if (user == null) { // not using authentication
-        jsonOut
-          .write("view")
-          .write("edit")
-          .write("admin");
-      } else {
+      if (user == null) {
+        if ("none".equals(context.getSessionAttribute("security"))) { // no auth configured
+          // only grant roles if we're sure there's no authentication
+          // (as opposed to a protected system that they're not logged in to)
+          jsonOut
+            .write("view")
+            .write("edit")
+            .write("admin");
+        }
+      } else { // user is set
         Connection db = newConnection();
         PreparedStatement sqlUserGroups = db.prepareStatement(
           "SELECT role_id FROM role WHERE user_id = ?");
