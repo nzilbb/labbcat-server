@@ -517,7 +517,6 @@ export class TranscriptComponent implements OnInit {
                     // a temporal layer
                     if (!this.selectedLayerIds.includes(l)) { // not ticked
                         this.layerStyles[l] = { color: "silver" };
-                        this.layerBackgroundColors[l] = "#ffffff";
                     }
                     this.labbcatService.labbcat.countAnnotations(
                         this.transcript.id, l, (count, errors, messages) => {
@@ -872,6 +871,7 @@ export class TranscriptComponent implements OnInit {
                                 if (messages.includes("There are no annotations.")) {
                                     this.layerStyles[layerId] = { color: "silver" };
                                     this.layerBackgroundColors[layerId] = "#ffffff";
+                                    this.schema.layers[layerId].backgroundColour = "#ffffff";
                                 }
                             }
                         }
