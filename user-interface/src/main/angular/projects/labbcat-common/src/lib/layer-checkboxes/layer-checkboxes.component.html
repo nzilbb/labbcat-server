@@ -503,6 +503,7 @@ s                   i18n-title="Layer vertical-peers descriptions"
                    i18n-title="Layer vertical-peers descriptions"
                    [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')"
                    (click)="handleCheckbox(layer.id)">
+            </td>
             <td class="layer-id"
                 (click)="handleCheckbox(layer.id)">
               <span [style.backgroundColor]="backgroundColors[layer.id]">{{layer.id}}</span>
