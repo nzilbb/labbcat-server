@@ -122,7 +122,7 @@
                   i18n-title title="Valid labels"
                   img="tag.svg" icon="🏷"
                   class="valid-labels"
-                  [routerLink]="['/','admin','layers','validLabels',layer.id]"></lib-link>
+                  [routerLink]="['/','layers','validLabels',layer.id]"></lib-link>
         <lib-button  action="delete" [processing]="layer._deleting"
                      disabled="{{layer._cantDelete}}"
                      (press)="deleteRow(layer);"
