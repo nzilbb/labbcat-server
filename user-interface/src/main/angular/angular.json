@@ -70,6 +70,7 @@
             "aot": true,
             "assets": [
               "projects/labbcat-view/src/favicon.ico",
+              "projects/labbcat-view/src/favicon.svg",
               "projects/labbcat-view/src/assets"
             ],
             "styles": [
@@ -135,6 +136,7 @@
             "karmaConfig": "projects/labbcat-view/karma.conf.js",
             "assets": [
               "projects/labbcat-view/src/favicon.ico",
+              "projects/labbcat-view/src/favicon.svg",
               "projects/labbcat-view/src/assets"
             ],
             "styles": [
@@ -201,6 +203,7 @@
             "aot": true,
             "assets": [
               "projects/labbcat-edit/src/favicon.ico",
+              "projects/labbcat-edit/src/favicon.svg",
               "projects/labbcat-edit/src/assets"
             ],
             "styles": [
@@ -265,6 +268,7 @@
             "karmaConfig": "projects/labbcat-edit/karma.conf.js",
             "assets": [
               "projects/labbcat-edit/src/favicon.ico",
+              "projects/labbcat-edit/src/favicon.svg",
               "projects/labbcat-edit/src/assets"
             ],
             "styles": [
@@ -330,6 +334,7 @@
             "aot": true,
             "assets": [
               "projects/labbcat-admin/src/favicon.ico",
+              "projects/labbcat-admin/src/favicon.svg",
               "projects/labbcat-admin/src/assets"
             ],
             "styles": [
@@ -394,6 +399,7 @@
             "karmaConfig": "projects/labbcat-admin/karma.conf.js",
             "assets": [
               "projects/labbcat-admin/src/favicon.ico",
+              "projects/labbcat-admin/src/favicon.svg",
               "projects/labbcat-admin/src/assets"
             ],
             "styles": [
