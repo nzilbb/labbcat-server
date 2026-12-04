@@ -20,10 +20,10 @@
               i18n-title title="Whether the item is shown on the home page dashboard">
           <label><span i18n>Dash</span>
             <input #dashboard type="checkbox" [class.hidden]="label.value == ''" required></label></span>
-        <span class="express"
-              i18n-title title="Whether the item is shown on the 'express' dashboard">
-          <label><span i18n>Express</span>
-            <input #express type="checkbox" [class.hidden]="label.value == ''"></label></span>
+        <span class="explore"
+              i18n-title title="Whether the item is shown on the 'explore' dashboard">
+          <label><span i18n>Explore</span>
+            <input #explore type="checkbox" [class.hidden]="label.value == ''"></label></span>
         <span [class.hidden]="scope == 'link'"
               class="statistics"
               i18n-title title="Whether the item is shown on the statistics page">
@@ -32,7 +32,7 @@
         <span class="buttons" i18n-title title="Add a new dashboard item">
           <lib-button action="create"
                       [disabled]="label.value == ''"
-                      (press)="label.reportValidity() && createRow(label.value, '', definitionLink.value, dashboard.checked, express.checked, statistics.checked, null) && label.value = definitionLink.value = newItemError = '' && (newItemValue = ' ') && dashboard.checked = express.checked = statistics.checked = false;" [processing]="creating"
+                      (press)="label.reportValidity() && createRow(label.value, '', definitionLink.value, dashboard.checked, explore.checked, statistics.checked, null) && label.value = definitionLink.value = newItemError = '' && (newItemValue = ' ') && dashboard.checked = explore.checked = statistics.checked = false;" [processing]="creating"
                       i18n-title title="Add new record"></lib-button>
         </span>
       </div>
@@ -93,8 +93,8 @@
           <input type="checkbox" [(ngModel)]="item.dashboard"
                  (input)="onChange(item)">
         </span>
-        <span class="express"
-              i18n-title title="Whether the item is shown on the 'express' dashboard">
+        <span class="explore"
+              i18n-title title="Whether the item is shown on the 'explore' dashboard">
           <input type="checkbox" [(ngModel)]="item.express"
                  (input)="onChange(item)">
         </span>

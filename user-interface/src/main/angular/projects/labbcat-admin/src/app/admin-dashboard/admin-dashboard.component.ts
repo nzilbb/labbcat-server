@@ -50,7 +50,7 @@ export class AdminDashboardComponent extends AdminComponent implements OnInit {
     }
     changeScope(newScope) {
         if (newScope != this.scope) {
-            this.router.navigate(['admin','dashboard',newScope]);
+            this.router.navigate(['dashboard',newScope]);
         }
     }
     
@@ -164,7 +164,7 @@ export class AdminDashboardComponent extends AdminComponent implements OnInit {
     creating = false;
     createRow(
         label: string, icon: string, definition: string,
-        dashboard: boolean, express: boolean, statistics: boolean,
+        dashboard: boolean, explore: boolean, statistics: boolean,
         display_order: number): boolean {
 
         if (this.scope == "sql") {
@@ -183,7 +183,7 @@ export class AdminDashboardComponent extends AdminComponent implements OnInit {
         
         this.creating = true;
         this.labbcatService.labbcat.createDashboardItem(
-            this.scope, label, icon, definition, dashboard, express, statistics,
+            this.scope, label, icon, definition, dashboard, explore, statistics,
             display_order, (row, errors, messages) => {
                 this.creating = false;
                 if (errors) errors.forEach(m => this.messageService.error(m));

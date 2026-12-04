@@ -15,7 +15,7 @@
 .fields input {
     width: 95%;
 }
-.dashboard, .express, .statistics {
+.dashboard, .explore, .statistics {
     width: 8%;
     text-align: center;
 }
