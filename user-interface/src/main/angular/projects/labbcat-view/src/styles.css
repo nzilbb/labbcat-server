@@ -121,7 +121,12 @@ article h1 {
 /* Layout */
 app-root, #main { display: flex; flex-direction: column; min-width: 80vw; }
 app-root article, app-root nav, app-root aside { order: 0; }
-app-root article { flex: 3 1 60%; min-height: 100px; }
+app-root article {
+    flex-grow: 3;
+    flex-shrink: 1;
+    flex-basis: 60%;
+    min-height: 100px;
+}
 app-root nav { flex: 1 6 20%; }
 app-root aside { flex: 1 6 10%; min-height: 30px; }
 app-root header { min-height: 0px; }
@@ -567,6 +572,14 @@ lib-pagination .current {
 
 /* Layout on wider screens */
 @media all and (min-width: 640px) {
+    app-root article {
+        flex-grow: revert;
+        flex-shrink: revert;
+        flex-basis: revert;
+        margin: auto;
+        min-width: 800px;
+        min-height: 70vh; /* push footer down near the bottom of the page */
+    }
     /* app-root nav { min-height: 100px; max-width: min-content; } */
     app-root aside { max-width: min-content; }
 

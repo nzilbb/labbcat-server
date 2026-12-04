@@ -434,6 +434,14 @@ app-missing-annotations {
 /* Layout on wider screens */
 @media all and (min-width: 640px) {
     /* app-root nav { min-height: 100px; max-width: min-content; } */
+    app-root article {
+        flex-grow: revert;
+        flex-shrink: revert;
+        flex-basis: revert;
+        margin: auto;
+        min-width: 800px;
+        min-height: 70vh; /* push footer down near the bottom of the page */
+    }
     app-root aside { max-width: min-content; }
     app-missing-annotations progress { min-width: 400px; }
 }
