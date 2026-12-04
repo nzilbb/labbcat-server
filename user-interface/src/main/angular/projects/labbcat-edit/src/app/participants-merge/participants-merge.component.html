@@ -6,7 +6,7 @@
   
   <ul class="participants">
     <li *ngFor="let participant of participants">
-      <a [routerLink]="['/','edit','participant']"
+      <a [routerLink]="['/','participant']"
          [queryParams]="{id: participant.label}"]
          [target]="participant.id">{{participant.label}}</a>
     </li>
