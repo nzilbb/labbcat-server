@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, Input } from '@angular/core';
 import { MessageService } from '../message.service';
 import { LabbcatService } from '../labbcat.service';
 import { User } from '../user';
@@ -9,6 +9,7 @@ import { User } from '../user';
     styleUrl: './main-menu.component.css'
 })
 export class MainMenuComponent {
+    @Input() app: string;
     imagesLocation : string;
     baseUrl : string;
     user : User;

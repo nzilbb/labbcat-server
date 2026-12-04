@@ -1,5 +1,5 @@
 <nav *ngIf="user" id="page_header">
-  <ul class="all_user_items menu_items">
+  <ul *ngIf="app != 'labbcat-view'" class="all_user_items menu_items">
     <li *ngIf="user.user" class="user_link">
       <a *ngIf="user.canLogout"
          class="logout_link"
@@ -10,7 +10,7 @@
          i18n-title title="change password for {{user.user}}" >{{user.user}}</a>
       <span *ngIf="!user.canChangePassword">{{user.user}}</span>
     </li>
-    <li><a title="entry page" href="{{baseUrl+''}}">home</a></li>
+    <li><a title="entry page" href="{{baseUrl}}">home</a></li>
     <li><a title="search transcripts/annotations" href="{{baseUrl+'search'}}">search</a></li>
     <li><a title="extract audio, transcript, annotation, or acoustic data" href="{{baseUrl+'extract'}}">extract</a></li>
     <li><a title="access participant information" href="{{baseUrl+'participants'}}">participants</a></li>
@@ -25,11 +25,39 @@
 	 id="help-link"
 	 ><img src="{{baseUrl+'images/help.png'}}" alt="?" class="help" /></a></li>
   </ul>
-  <ul *ngIf="user.roles.includes('edit')" class="edit_items menu_items">
-    <li><a title="upload transcripts or other files" href="{{baseUrl+'edit/upload'}}">upload</a></li>
+  <ul *ngIf="app == 'labbcat-view'" class="all_user_items menu_items">
+    <li *ngIf="user.user" class="user_link">
+      <a *ngIf="user.canLogout"
+         class="logout_link"
+         [href]="baseUrl+'logout'"
+         i18n-title title="logout" ><img src="{{imagesLocation}}account-logout.svg" alt="←]"></a>
+      <a *ngIf="user.canChangePassword"
+         [href]="baseUrl+'password'"
+         i18n-title title="change password for {{user.user}}" >{{user.user}}</a>
+      <span *ngIf="!user.canChangePassword">{{user.user}}</span>
+    </li>
+    <li><a title="entry page" [routerLink]="['/']">home</a></li>
+    <li><a title="search transcripts/annotations" [routerLink]="['/','search']">search</a></li>
+    <li><a title="extract audio, transcript, annotation, or acoustic data" [routerLink]="['/','extract']">extract</a></li>
+    <li><a title="access participant information" [routerLink]="['/','participants']">participants</a></li>
+    <li><a title="access individual transcripts" [routerLink]="['/','transcripts']">transcripts</a></li>
+    <li><a title="export dictionary entries" href="{{baseUrl+'dictionaries'}}">dictionaries</a></li>
+    <li *ngIf="user.roles.includes('admin') || docExists"><a title="documentation about this corpus" href="{{baseUrl+'doc'}}">documentation</a></li>
+    <li *ngIf="helpLink" class="help_item">
+      <a href="{{helpLink}}"
+         target="help" class="help"
+	 (click)="openHelp($event);"
+	 i18n-title title="online help for this page"
+	 id="help-link"
+	 ><img src="{{baseUrl+'images/help.png'}}" alt="?" class="help" /></a></li>
+  </ul>
+  <ul *ngIf="user.roles.includes('edit')"
+      class="edit_items menu_items">
+    <li *ngIf="app != 'labbcat-edit'"><a title="upload transcripts or other files" href="{{baseUrl+'edit/upload'}}">upload</a></li>
+    <li *ngIf="app == 'labbcat-edit'"><a title="upload transcripts or other files" [routerLink]="['/','upload']">upload</a></li>
     <li><a title="list registered layer managers" href="{{baseUrl+'edit/layers/managers'}}">layer managers</a></li>
   </ul>
-  <ul *ngIf="user.roles.includes('admin')"
+  <ul *ngIf="user.roles.includes('admin') && app != 'labbcat-admin'"
       class="admin_items menu_items">
     <li><a title="edit available corpora" href="{{baseUrl+'admin/corpora'}}">corpora</a></li>
     <li><a title="edit transcript categories" href="{{baseUrl+'admin/transcriptTypes'}}">transcript types</a></li>
@@ -41,20 +69,48 @@
     <li><a title="define media tracks" href="{{baseUrl+'admin/tracks'}}">media tracks</a></li>
     <li><a title="upgrad/export LaBB-CAT" href="{{baseUrl+'admin/utilities'}}">utilities</a></li>
   </ul>
-  <ul *ngIf="user.roles.includes('admin')"
+  <ul *ngIf="user.roles.includes('admin') && app == 'labbcat-admin'"
+      class="admin_items menu_items">
+    <li><a title="edit available corpora" [routerLink]="['/','corpora']">corpora</a></li>
+    <li><a title="edit transcript categories" [routerLink]="['/','transcriptTypes']">transcript types</a></li>
+    <li><a title="edit transcript attribute definitions" [routerLink]="['/','attributes','transcript']">transcript attributes</a></li>
+    <li><a title="edit participant attribute definitions" [routerLink]="['/','attributes','participant']">participant attributes</a></li>
+    <li><a title="edit available projects" [routerLink]="['/','categories','layer']">projects</a></li>
+    <li><a title="manage elicitation tasks" [routerLink]="['/','tasks']">elicitation tasks</a></li>
+    <li><a title="rename episodes and move them to other corpora'" [routerLink]="['/','episodes']">episodes</a></li>
+    <li><a title="define media tracks" [routerLink]="['/','tracks']">media tracks</a></li>
+    <li><a title="upgrad/export LaBB-CAT" [routerLink]="['/','utilities']">utilities</a></li>
+  </ul>
+  <ul *ngIf="user.roles.includes('admin') && app != 'labbcat-admin'"
       class="layer_items menu_items">
     <li><a title="edit word layers" href="{{baseUrl+'admin/layers/word'}}">word layers</a></li>
     <li><a title="edit segment layers" href="{{baseUrl+'admin/layers/segment'}}">segment layers</a></li>
     <li><a title="edit phrase layers (i.e. those that span multiple words within a speaker turn)" href="{{baseUrl+'admin/layers/phrase'}}">phrase layers</a></li>
     <li><a title="edit span layers (i.e. those that can span multiple words across different speaker turns)" href="{{baseUrl+'admin/layers/span'}}">span layers</a></li>
   </ul>
-  <ul *ngIf="user.roles.includes('admin')"
+  <ul *ngIf="user.roles.includes('admin') && app == 'labbcat-admin'"
+      class="layer_items menu_items">
+    <li><a title="edit word layers" [routerLink]="['/','layers','word']">word layers</a></li>
+    <li><a title="edit segment layers" [routerLink]="['/','layers','segment']">segment layers</a></li>
+    <li><a title="edit phrase layers (i.e. those that span multiple words within a speaker turn)" [routerLink]="['/','layers','phrase']">phrase layers</a></li>
+    <li><a title="edit span layers (i.e. those that can span multiple words across different speaker turns)" [routerLink]="['/','layers','span']">span layers</a></li>
+  </ul>
+  <ul *ngIf="user.roles.includes('admin') && app != 'labbcat-admin'"
       class="admin_items menu_items">
     <li><a title="manage transcript format converters" href="{{baseUrl+'admin/formatters'}}">formatters</a></li>
     <li><a title="manage links and statistics on the dashboards" href="{{baseUrl+'admin/dashboard/link'}}">dashboard</a></li>
     <li><a title="system parameters" href="{{baseUrl+'admin/attributes'}}">system attributes</a></li>
     <li *ngIf="user.user"><a title="edit security settings for users" href="{{baseUrl+'admin/users'}}">users</a></li>
     <li *ngIf="user.user"><a title="edit user roles" href="{{baseUrl+'admin/roles'}}">roles</a></li>
+    <li><a title="list current server activity - currently running searches and transcript layer generation" href="{{baseUrl+'tasks'}}">activity</a></li>
+  </ul>
+  <ul *ngIf="user.roles.includes('admin') && app == 'labbcat-admin'"
+      class="admin_items menu_items">
+    <li><a title="manage transcript format converters" [routerLink]="['/','formatters']">formatters</a></li>
+    <li><a title="manage links and statistics on the dashboards" [routerLink]="['/','dashboard','link']">dashboard</a></li>
+    <li><a title="system parameters" [routerLink]="['/','attributes']">system attributes</a></li>
+    <li *ngIf="user.user"><a title="edit security settings for users" [routerLink]="['/','users']">users</a></li>
+    <li *ngIf="user.user"><a title="edit user roles" [routerLink]="['/','roles']">roles</a></li>
     <li><a title="list current server activity - currently running searches and transcript layer generation" href="{{baseUrl+'tasks'}}">activity</a></li>
   </ul>
 </nav>
