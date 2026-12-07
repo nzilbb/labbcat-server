@@ -224,7 +224,12 @@ nav, nav > div {
 }
 .token .layer.alignment-0 {
     height: 16pt;
-    flex-direction: column-reverse; /* alternatives are listed upwards */
+    flex-direction: row;
+    display: flex;
+    .word-annotation-spacer {
+        display: flex;
+        flex-direction: column-reverse; /* alternatives are listed upwards */
+    }
 }
 .alignment-0 .annotation:not(:first-child) {
     opacity: 0;
@@ -238,7 +243,12 @@ nav, nav > div {
     text-decoration: underline;
 }
 .segment .annotation {
-    padding-right: 0.25ch;
+    &:nth-last-child(n+3) {
+        padding-right: 0.25ch;
+    }
+    &:nth-last-child(2) {
+        margin-right: 0.25ch;
+    }
 }
 .annotation lib-small-button.create, .annotation lib-small-button.edit {
     opacity: 0;
@@ -257,9 +267,22 @@ nav, nav > div {
     animation-name: fade-in;
     animation-duration: 500ms;
 }
-
-.word-annotation {
-    padding-right: 0.5ch;
+.alignment-0 .word-annotation {
+    /* &:first-child { */
+        /* margin-right: 0.5ch; */
+    /* } */
+    /* &:not(:first-child) { */
+        /* padding-right: 0.5ch; */
+    /* } */
+    margin-right: 0.5ch;
+}
+.alignment-2 .word-annotation {
+    &:not(:last-child) {
+        padding-right: 0.5ch;
+    }
+    &:last-child {
+        margin-right: 0.5ch;
+    }
 }
 .utterance-editor {
     display: flex;
