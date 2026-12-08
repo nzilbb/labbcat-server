@@ -267,13 +267,7 @@ nav, nav > div {
     animation-name: fade-in;
     animation-duration: 500ms;
 }
-.alignment-0 .word-annotation {
-    /* &:first-child { */
-        /* margin-right: 0.5ch; */
-    /* } */
-    /* &:not(:first-child) { */
-        /* padding-right: 0.5ch; */
-    /* } */
+.alignment-0 .word-annotation, .layer-word .word-annotation {
     margin-right: 0.5ch;
 }
 .alignment-2 .word-annotation {
