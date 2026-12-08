@@ -1086,7 +1086,11 @@ export class TranscriptComponent implements OnInit {
         }
         var colour = '#';
         for (var i = 0; i < 3; i++) {
-            var value = (hash >> (i * 8)) & 0xFF;
+            // only colors with high contrast against white background (https://apcacontrast.com/)
+            let maxColorValue = i == 0 ? 182  // red   (~21% of luminance)
+                              : i == 1 ? 102  // green (~72% of luminance)
+                                       : 255; // blue  (~7% of luminance)
+            var value = Math.round(((hash >> (i * 8)) & 0xFF) * maxColorValue / 255);
             colour += ('00' + value.toString(16)).substr(-2);
         }
         return colour;
