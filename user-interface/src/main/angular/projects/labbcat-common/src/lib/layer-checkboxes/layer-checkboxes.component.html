@@ -52,9 +52,13 @@
               <img *ngIf="includeAlignment" class="alignment"
                    src="{{imagesLocation+'/alignment-0'+(this.disabled.includes(layer.id) ? '-disabled' : '')+'.svg'}}" alt="[🏷]">
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id);">{{ParticipantLayerLabel(layer.id)}}</td>
+                (click)="handleCheckbox(layer.id);">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{ParticipantLayerLabel(layer.id)}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
@@ -107,9 +111,13 @@
                    src="{{imagesLocation+'/alignment-0'+(this.disabled.includes(layer.id) ? '-disabled' : '')+'.svg'}}" alt="[🏷]">
             </td>
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id);">{{TranscriptLayerLabel(layer.id)}}</td>
+                (click)="handleCheckbox(layer.id);">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{TranscriptLayerLabel(layer.id)}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
@@ -181,9 +189,13 @@ s                   i18n-title="Layer vertical-peers descriptions"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id);">{{layer.id}}</td>
+                (click)="handleCheckbox(layer.id);">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{layer.id}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
@@ -278,9 +290,13 @@ s                   i18n-title="Layer vertical-peers descriptions"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id)">{{layer.id}}</td>
+                (click)="handleCheckbox(layer.id)">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{layer.id}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
@@ -378,9 +394,13 @@ s                   i18n-title="Layer vertical-peers descriptions"
                    (click)="handleCheckbox(layer.id)">
             </td>
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id);">{{layer.id}}</td>
+                (click)="handleCheckbox(layer.id);">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{layer.id}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
@@ -418,7 +438,7 @@ s                   i18n-title="Layer vertical-peers descriptions"
           <tr *ngIf="!category || !layer.category || categorySelections[layer.category] || layer._selected"
               [title]="layer.description"
               class="layer-{{layer.id}}{{this.disabled.includes(layer.id) ? ' disabled-layer' : ''}}"
-              [ngStyle]="styles[layer.id]">
+              [style]="styles[layer.id]">
             <td class="checkbox">
               <lib-grouped-checkbox
                 [group]="name"
@@ -483,10 +503,15 @@ s                   i18n-title="Layer vertical-peers descriptions"
                    i18n-title="Layer vertical-peers descriptions"
                    [title]="'Allows vertical peers: ' + (layer.peersOverlap ? 'True' : 'False')"
                    (click)="handleCheckbox(layer.id)">
+            </td>
             <td class="layer-id"
-                (click)="handleCheckbox(layer.id)">{{layer.id}}</td>
+                (click)="handleCheckbox(layer.id)">
+              <span [style.backgroundColor]="backgroundColors[layer.id]">{{layer.id}}</span>
+            </td>
             <td class="layer-count" *ngIf="displayCounts">
-              <span *ngIf="annotationCounts[layer.id] > -1">{{annotationCounts[layer.id]}}</span>
+              <span *ngIf="annotationCounts[layer.id] > -1"
+                [style.backgroundColor]="backgroundColors[layer.id]"
+                >{{annotationCounts[layer.id]}}</span>
             </td>
             <td class="interpretation">
               <lib-small-button
