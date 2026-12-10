@@ -495,6 +495,17 @@ export class PraatComponent implements OnInit {
                 }
             });
     }
+    processFromTextbox(): void {
+        if (!(this.extractF1 || this.extractF2 || this.extractF3 || this.extractMinimumPitch || this.extractMeanPitch || this.extractMaximumPitch || this.extractMaximumIntensity || this.extractCOG1 || this.extractCOG2 || this.extractCOG23 || this.customScript)) {
+            this.messageService.error("Select at least one measure to extract, or specify a custom script"); // TODO i18n
+            return;
+        }
+        if ((this.extractF1 || this.extractF2 || this.extractF3) && !this.samplePoints) {
+            this.messageService.error("Specify at least one sample point for formant measurement"); // TODO i18n
+            return;
+        }
+        this.process();
+    }
     /** finished processing */
     finished(task: Task): void {
         this.processing = false;
