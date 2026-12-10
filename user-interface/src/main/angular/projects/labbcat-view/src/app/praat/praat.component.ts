@@ -155,7 +155,8 @@ export class PraatComponent implements OnInit {
     
     readServerVersions(): void {
         this.labbcatService.labbcat.versionInfo((versions, errors, messages) => {
-            this.praatVersion = versions['ThirdPartySoftware']['Praat'].replaceAll('\u0000','').match(/\d+\.\d+\.\d+/)[0];
+            const versionString = versions['ThirdPartySoftware']['Praat'].replaceAll('\u0000','').match(/\d+\.\d+\.\d+/);
+            this.praatVersion = versionString ? versionString[0] : null;
         });
     }
 
