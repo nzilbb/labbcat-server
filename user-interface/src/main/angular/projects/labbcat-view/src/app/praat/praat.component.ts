@@ -367,18 +367,24 @@ export class PraatComponent implements OnInit {
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.formantChanged = false;
         }
         if (this.pitchChanged && !this.extractMinimumPitch && !this.extractMeanPitch && !this.extractMaximumPitch) {
             if (!confirm("You have changed pitch settings but you haven't selected a pitch measure to extract." // TODO i18n
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.pitchChanged = false;
         }
         if (this.intensityChanged && !this.extractMaximumIntensity) {
             if (!confirm("You have changed intensity settings but you haven't selected an intensity measure to extract." // TODO i18n
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.intensityChanged = false;
         }
         
         this.processing = true;
