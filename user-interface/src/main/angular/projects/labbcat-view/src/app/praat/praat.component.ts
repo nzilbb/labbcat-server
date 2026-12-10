@@ -155,7 +155,8 @@ export class PraatComponent implements OnInit {
     
     readServerVersions(): void {
         this.labbcatService.labbcat.versionInfo((versions, errors, messages) => {
-            this.praatVersion = versions['ThirdPartySoftware']['Praat'].replaceAll('\u0000','').match(/\d+\.\d+\.\d+/)[0];
+            const versionString = versions['ThirdPartySoftware']['Praat'].replaceAll('\u0000','').match(/\d+\.\d+\.\d+/);
+            this.praatVersion = versionString ? versionString[0] : null;
         });
     }
 
@@ -367,18 +368,24 @@ export class PraatComponent implements OnInit {
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.formantChanged = false;
         }
         if (this.pitchChanged && !this.extractMinimumPitch && !this.extractMeanPitch && !this.extractMaximumPitch) {
             if (!confirm("You have changed pitch settings but you haven't selected a pitch measure to extract." // TODO i18n
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.pitchChanged = false;
         }
         if (this.intensityChanged && !this.extractMaximumIntensity) {
             if (!confirm("You have changed intensity settings but you haven't selected an intensity measure to extract." // TODO i18n
                          + "\nAre you sure you want to continue?")) {
                 return;
             }
+            // don't ask until changed again
+            this.intensityChanged = false;
         }
         
         this.processing = true;
@@ -488,6 +495,17 @@ export class PraatComponent implements OnInit {
 	            console.log("Uploading: " + percentComplete + "%");
                 }
             });
+    }
+    processFromTextbox(): void {
+        if (!(this.extractF1 || this.extractF2 || this.extractF3 || this.extractMinimumPitch || this.extractMeanPitch || this.extractMaximumPitch || this.extractMaximumIntensity || this.extractCOG1 || this.extractCOG2 || this.extractCOG23 || this.customScript)) {
+            this.messageService.error("Select at least one measure to extract, or specify a custom script"); // TODO i18n
+            return;
+        }
+        if ((this.extractF1 || this.extractF2 || this.extractF3) && !this.samplePoints) {
+            this.messageService.error("Specify at least one sample point for formant measurement"); // TODO i18n
+            return;
+        }
+        this.process();
     }
     /** finished processing */
     finished(task: Task): void {
