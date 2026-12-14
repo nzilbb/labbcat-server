@@ -15,7 +15,12 @@ export class MessageService {
     }
     
     error(message: string): void {
-        this.errors.push(message);
+        if (message.startsWith('SyntaxError: JSON.parse: unexpected character at line 1 column 1 of the JSON data: <!DOCTYPE html>') || // firefox
+            message.startsWith('SyntaxError: Unexpected token \'<\', "<!DOCTYPE "... is not valid JSON: <!DOCTYPE html>')) { // chrome
+            this.errors.push('Cannot complete task or open link while logged-out'); // TODO i18n
+        } else {
+            this.errors.push(message);
+        }
         setTimeout(function() { this.errors.shift(); }.bind(this), 30000); // TODO find a better way
     }
 
