@@ -144,7 +144,10 @@ app-root header { min-height: 0px; }
 app-root footer { min-height: 50px; }
 /* Layout on wider screens - 3 columns */
 @media all and (min-width: 640px) {
-    #main { flex-direction: row; }
+    #main {
+        flex-direction: row;
+        & > nav { max-width: 400px; }
+    }
     article { order: 2; }
     nav { order: 1; }
     aside { order: 3; }
