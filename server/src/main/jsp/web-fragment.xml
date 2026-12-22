@@ -334,7 +334,10 @@
     <url-pattern>/admin/layers/annotations</url-pattern>
     <url-pattern>/admin/layers/validLabels/*</url-pattern>
     <url-pattern>/admin/layers/validLabels</url-pattern>
-    <url-pattern>/admin/layers/*</url-pattern>
+    <url-pattern>/admin/layers/word</url-pattern>
+    <url-pattern>/admin/layers/segment</url-pattern>
+    <url-pattern>/admin/layers/phrase</url-pattern>
+    <url-pattern>/admin/layers/span</url-pattern>
     <url-pattern>/admin/attributes/*</url-pattern>
     <url-pattern>/admin/categories/*</url-pattern>
     <url-pattern>/admin/dashboard/*</url-pattern>
