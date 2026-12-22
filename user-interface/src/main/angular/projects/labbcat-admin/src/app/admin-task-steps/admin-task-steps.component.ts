@@ -138,7 +138,7 @@ export class AdminTaskStepsComponent extends AdminComponent implements OnInit {
     save(): void {
         this.saving = true;
         this.labbcatService.labbcat.updateElicitationTaskSteps(
-            this.task_id, this.task.steps, (result, errors, messages) => {
+            this.task_id, this.root.steps, (result, errors, messages) => {
                 this.saving = false;
                 if (messages) messages.forEach(m => this.messageService.info(m));
                 if (errors) {
