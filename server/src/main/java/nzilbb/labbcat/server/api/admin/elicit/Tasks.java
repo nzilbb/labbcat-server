@@ -165,6 +165,14 @@ public class Tasks extends TableServletBase {
                             "task_id", null));
         add(new DeleteCheck("DELETE FROM elicitation_reminder WHERE task_id = ?",
                             "task_id", null));
+        add(new DeleteCheck("DELETE FROM elicitation_speaker_attribute_option WHERE task_id = ?",
+                            "task_id", null));
+        add(new DeleteCheck("DELETE FROM elicitation_speaker_attribute WHERE task_id = ?",
+                            "task_id", null));
+        add(new DeleteCheck("DELETE FROM elicitation_transcript_attribute_option WHERE task_id = ?",
+                            "task_id", null));
+        add(new DeleteCheck("DELETE FROM elicitation_transcript_attribute WHERE task_id = ?",
+                            "task_id", null));
       }};
   }
   
