@@ -68,7 +68,7 @@ import nzilbb.util.IO;
  *        </ul>
  *      </li>
  *     </ul></dd> 
- *    <dt> PUT </dt><dd> Set the JavaScript validation script for the given attribute.
+ *    <dt> PUT </dt><dd> Rename an episode or move it to a different corpus.
  *     <ul>
  *      <li><em> Request Body </em> - A JSON-encoded object with the following structure:
  *   <dl>
