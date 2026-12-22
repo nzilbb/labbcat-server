@@ -1,0 +1,43 @@
+<h2 id="title"><span i18n="page header">Annotations</span> - {{layerId}}</h2>
+<lib-wait *ngIf="loading"></lib-wait>
+
+<div *ngIf="stats" id="stats" class="list">
+  <div class="item">
+    <label i18n>Annotations</label>
+    <span>{{stats.annotation_count}}</span>
+  </div>
+  <div class="item">
+    <label i18n>Manual Tags</label>
+    <span>{{stats.manual_label_count}}</span>
+  </div>
+  <div class="item">
+    <label i18n>Manual Alignments</label>
+    <span>{{stats.manual_offset_count}}</span>
+  </div>
+  <div class="item">
+    <label i18n>Automatic Alignments</label>
+    <span>{{stats.automatic_offset_count}}</span>
+  </div>
+</div>
+  <div *ngIf="canEdit" class="buttons">
+    <label>
+      <span *ngIf="showSource" i18n>Source Layer</span>
+      <select *ngIf="showSource" [(ngModel)]="source"
+            i18n-title title="Copy annotations from this layer">
+        <option *ngFor="let layer of possibleSourceLayers">{{layer.id}}</option>
+      </select>
+    </label>
+    <lib-button (press)="copyFromLayer()"
+                [disabled]="showSource && !source"
+                [processing]="copying"
+                i18n-label label="Copy from other layer"
+                i18n-title title="Copy annotations into this layer from another"
+                img="duplicate.svg" icon="⧉"></lib-button>
+    <lib-button (press)="clearLayer()"
+                [processing]="clearing"
+                i18n-label label="Clear layer"
+                i18n-title title="Delete all annotations from this layer"
+                img="delete.svg" icon="⌫"></lib-button>
+  </div>
+
+

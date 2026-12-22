@@ -144,13 +144,9 @@
                   i18n-title title="Regenerate annotations"
                   img="cog.svg" icon="⚙"
                   href="layers/regenerate?layer_id={{layer.layer_id}}"></lib-link>
-        <lib-link *ngIf="!layer.layer_manager_id"
-                  i18n-title title="Copy from other layer"
-                  img="duplicate.svg" icon="⧉"
-                  href="layers/copy?layer_id={{layer.layer_id}}"></lib-link>
-        <lib-link i18n-title title="Clear layer"
-                  img="delete.svg" icon="⌫"
-                  href="layers/clear?layer_id={{layer.layer_id}}"></lib-link>
+        <lib-link i18n-title title="Annotations on this layer"
+                  img="info.svg" icon="🛈"
+                  [routerLink]="['/','layers','annotations',layer.id]"></lib-link>
         <lib-button  action="delete" [processing]="layer._deleting"
                      disabled="{{layer._cantDelete}}"
                      (press)="deleteRow(layer);"

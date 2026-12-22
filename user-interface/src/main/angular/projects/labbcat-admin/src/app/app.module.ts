@@ -30,6 +30,7 @@ import { AdminChangePasswordComponent } from './admin-change-password/admin-chan
 import { AdminLayersComponent } from './admin-layers/admin-layers.component';
 import { AdminDashboardComponent } from './admin-dashboard/admin-dashboard.component';
 import { AdminLayerLabelsComponent } from './admin-layer-labels/admin-layer-labels.component';
+import { AdminAnnotationsComponent } from './admin-annotations/admin-annotations.component';
 import { AdminAttributesComponent } from './admin-attributes/admin-attributes.component';
 import { AdminCategoriesComponent } from './admin-categories/admin-categories.component';
 import { AdminAgreementComponent } from './admin-agreement/admin-agreement.component';
@@ -69,6 +70,7 @@ import { ActivityComponent } from './activity/activity.component';
         AdminChangePasswordComponent,
         AdminLayersComponent,
         AdminLayerLabelsComponent,
+        AdminAnnotationsComponent,
         AdminAttributesComponent,
         AdminCategoriesComponent,
         AdminDashboardComponent,
@@ -127,6 +129,8 @@ import { ActivityComponent } from './activity/activity.component';
               canDeactivate: [PendingChangesGuard] },
             { path: 'layers/validLabels', component: AdminLayerLabelsComponent,
               canDeactivate: [PendingChangesGuard] },
+            { path: 'layers/annotations/:layerId', component: AdminAnnotationsComponent },
+            { path: 'layers/annotations', component: AdminAnnotationsComponent },
             { path: 'layers/:scope', component: AdminLayersComponent},
             { path: 'attributes/:scope', component: AdminAttributesComponent},
             { path: 'categories/:scope', component: AdminCategoriesComponent},

@@ -330,6 +330,8 @@
     <url-pattern>/admin/annotator</url-pattern>
     <url-pattern>/admin/annotator/*</url-pattern>
     <url-pattern>/admin/annotators</url-pattern>
+    <url-pattern>/admin/layers/annotations/*</url-pattern>
+    <url-pattern>/admin/layers/annotations</url-pattern>
     <url-pattern>/admin/layers/validLabels/*</url-pattern>
     <url-pattern>/admin/layers/validLabels</url-pattern>
     <url-pattern>/admin/layers/*</url-pattern>

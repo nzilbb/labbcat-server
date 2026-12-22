@@ -1,0 +1,9 @@
+#stats {
+    margin: auto;
+    max-width: 400px;
+}
+.buttons {
+    margin: auto;
+    max-width: 800px;
+    & label { & span { padding-right: 5px; } }
+}
