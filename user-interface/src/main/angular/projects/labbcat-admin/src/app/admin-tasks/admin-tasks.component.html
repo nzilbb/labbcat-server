@@ -101,14 +101,15 @@
                 i18n-label label="Task URL"
                 i18n-title title="Link for distributing to participants"
                 img="link.svg" icon="🔗" target="elicit"></lib-link>
-      <lib-link [href]="baseUrl+'admin/copyTask?task_id='+task.task_id+'&task='+task.task_name"
-                i18n-label label="Copy"
-                i18n-title title="Create a copy of this task"
-                img="duplicate.svg" icon="⧉"></lib-link>
-      <lib-button  action="delete" [processing]="task._deleting"
-                   disabled="{{task._cantDelete}}"
-                   (press)="deleteRow(task);"
-                   title="{{task._cantDelete}}"></lib-button>
+      <lib-button (press)="copyTask(task);"
+                  [processing]="copying"
+                  i18n-title title="Create a copy of this task"
+                  img="duplicate.svg" icon="⧉"
+                  i18n-label label="Copy"></lib-button>
+      <lib-button action="delete" [processing]="task._deleting"
+                  disabled="{{task._cantDelete}}"
+                  (press)="deleteRow(task);"
+                  title="{{task._cantDelete}}"></lib-button>
     </div>
   </ng-container>
 </div>

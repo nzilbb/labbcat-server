@@ -1,4 +1,4 @@
-<%@ page info="Elicitation task upload" isErrorPage="true"
+<%@ page info="Upload elicitation task" isErrorPage="true"
     contentType = "application/json;charset=UTF-8"
     import = "nzilbb.labbcat.server.api.admin.elicit.task.Upload" 
     import = "nzilbb.labbcat.server.api.RequestParameters" 

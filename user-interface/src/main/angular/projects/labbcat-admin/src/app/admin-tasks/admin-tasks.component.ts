@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 import { ClassicEditor, UploadAdapter, FileRepository,
          Essentials, Heading, Bold, Italic, Code, Strikethrough, Superscript,
@@ -107,7 +107,8 @@ export class AdminTasksComponent extends AdminComponent implements OnInit {
     constructor(
         labbcatService: LabbcatService,
         messageService: MessageService,
-        route: ActivatedRoute
+        route: ActivatedRoute,
+        private router: Router
     ) {
         super(labbcatService, messageService, route);
     }
@@ -286,5 +287,28 @@ export class AdminTasksComponent extends AdminComponent implements OnInit {
             }, (event) => {
                 this.percentCompleted = Math.round(100 * event.loaded / event.total);
             });
+    }
+
+    copying = false;
+    copyTask(task: ElicitationTask): void {
+        const newName = prompt(
+            `This will create a copy of task '${task.task_name}'.\nPlease enter the name for the new copy.`,
+            task.task_name + " ("+new Date().toISOString().substring(0,10)+")");
+        if (newName) {
+            this.copying = true;
+            this.labbcatService.labbcat.createRequest(
+                "copy", null, (copy, errors, messages) => {
+                    this.copying = false;
+                    if (errors) errors.forEach(m => this.messageService.error(m));
+                    if (messages) messages.forEach(m => this.messageService.info(m));
+                    if (!errors) {
+                        this.router.navigate(['..','task','steps',copy.task_id]);
+                    }
+                },
+                this.labbcatService.labbcat.baseUrl
+                    +"api/admin/elicit/task/copy?source_task_id="+task.task_id
+                    +"&task_name="+encodeURIComponent(newName),
+                "POST").send();
+        }
     }
 }

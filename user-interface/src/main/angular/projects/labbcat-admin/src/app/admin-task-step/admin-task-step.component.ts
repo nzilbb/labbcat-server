@@ -208,7 +208,7 @@ export class AdminTaskStepComponent implements OnInit {
         return ancestors;
     }
     deleteStep(): void {
-        this.step._open = !this.step._open; // ensure clickin button doesn't open/close step
+        this.step._open = !this.step._open; // ensure clicking doesn't open/close step
         const parent = this.getParent(this.root, `${this.step.step_id}`);
         if (parent && parent.steps) {
             const description = this.step.title||this.step.transcript||"[blank step]"; // TODO i18n
