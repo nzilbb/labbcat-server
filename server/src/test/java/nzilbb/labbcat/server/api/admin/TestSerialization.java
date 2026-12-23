@@ -31,6 +31,7 @@ import java.util.Arrays;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.json.JsonArray;
 import javax.json.JsonObject;
 import nzilbb.ag.Anchor;
 import nzilbb.ag.Annotation;
@@ -42,13 +43,14 @@ import nzilbb.ag.MediaTrackDefinition;
 import nzilbb.ag.PermissionException;
 import nzilbb.ag.StoreException;
 import nzilbb.ag.serialize.SerializationDescriptor;
+import nzilbb.configure.Parameter;
+import nzilbb.configure.ParameterSet;
 import nzilbb.labbcat.LabbcatAdmin;
 import nzilbb.labbcat.Response;
 import nzilbb.labbcat.ResponseException;
+import nzilbb.labbcat.http.HttpRequestGet;
 import nzilbb.labbcat.http.HttpRequestPost;
 import nzilbb.labbcat.http.HttpRequestPostMultipart;
-import nzilbb.labbcat.model.*;
-import nzilbb.labbcat.model.Match;
 
 /**
  * These tests assume that there is a working LaBB-CAT instance with the latest version of
@@ -67,6 +69,193 @@ public class TestSerialization {
       l.setBatchMode(true);
     } catch(MalformedURLException exception) {
       fail("Could not create Labbcat object");
+    }
+  }
+  
+  /**
+   * Test /api/admin/serialization/<var>MIME-type</var> endpoint returns serialization
+   * parameter definitions, and correctly validates URL-path.
+   */
+  @Test public void readParameters() throws Exception {
+    
+    // use a known serialization - text/plain
+    HttpRequestGet request = l.get("api/admin/serialization/text/plain");
+    Response response = new Response(request.get(), false);
+    response.checkForErrors();
+    JsonArray parameters = (JsonArray)response.getModel();
+    assertTrue("Some parameters returned.", 0 < parameters.size());
+    String[] minimalAttributes = { "name", "label", "type", "required" };
+    for (Object item : parameters) {
+      JsonObject parameter = (JsonObject)item;
+      // ensure it looks like a parameter
+      for (String attribute : minimalAttributes) {
+        assertTrue("Parameter includes " + attribute, parameter.containsKey(attribute));
+      } // next attribute
+    } // next
+
+    // validation tests
+    try {
+      request = l.get("api/admin/serialization");
+      response = new Response(request.get(), false);
+      response.checkForErrors();
+      fail("Should fail when no MIME-type is specified");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 400, x.getResponse().getHttpStatus());
+    }
+    try {
+      request = l.get("api/admin/serialization/");
+      response = new Response(request.get(), false);
+      response.checkForErrors();
+      fail("Should fail when MIME-type is blank");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 400, x.getResponse().getHttpStatus());
+    }
+    
+    try {
+      request = l.get("api/admin/serialization/nonexistent/type");
+      response = new Response(request.get(), false);
+      response.checkForErrors();
+      fail("Should fail when MIME-type is invalid");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 404, x.getResponse().getHttpStatus());
+    }
+  }
+  
+  /**
+   * Test /api/admin/serialization/<var>MIME-type</var> endpoint allows update of
+   * serialization parameters.
+   */
+  @Test public void updateParameters() throws Exception {
+
+    // use a known serialization - text/plain
+    HttpRequestGet request = l.get("api/admin/serialization/text/plain");
+    Response response = new Response(request.get(), false);
+    response.checkForErrors();
+    JsonArray parameters = (JsonArray)response.getModel();
+    assertTrue("Some parameters returned.", 0 < parameters.size());
+    String[] minimalAttributes = { "name", "label", "type", "required" };
+
+    ParameterSet originalParameters = new ParameterSet();
+    for (Object item : parameters) {
+      Parameter parameter = new Parameter();
+      parameter.fromJson((JsonObject)item);
+      originalParameters.addParameter(parameter);
+    } // next
+
+    // double-check the one we want to update is there
+    Parameter originalUseConventions = originalParameters.get("useConventions");
+    assertNotNull("useConventions is present", originalUseConventions);
+
+    // update parameters
+    HttpRequestPost put = l.put("api/admin/serialization/text/plain");
+    put.setHeader("Content-Type", "application/x-www-form-urlencoded");
+    put.setHeader("Accept", "application/json");
+    for (Parameter parameter : originalParameters.values()) {
+      if (parameter.getName().equals("useConventions")) {
+        put.setParameter(parameter.getName(), !((Boolean)parameter.getValue()));
+      } else if (parameter.getValue() != null) {
+        put.setParameter(parameter.getName(), parameter.getValue());
+      }
+    } // next parameter
+
+    try {
+      // PUT change
+      response = new Response(put.post(), false);
+      response.checkForErrors();
+      parameters = (JsonArray)response.getModel();
+      assertTrue("Some parameters returned.", 0 < parameters.size());
+      for (Object item : parameters) {
+        JsonObject parameter = (JsonObject)item;
+        // ensure it looks like a parameter
+        for (String attribute : minimalAttributes) {
+          assertTrue("Parameter includes " + attribute, parameter.containsKey(attribute));
+        } // next attribute
+      } // next item
+      
+      // read back parameters to check the update was made
+      request = l.get("api/admin/serialization/text/plain");
+      response = new Response(request.get(), false);
+      response.checkForErrors();
+      parameters = (JsonArray)response.getModel();
+      boolean useConventionsFound = false;
+      for (Object item : parameters) {
+        Parameter parameter = new Parameter();
+        parameter.fromJson((JsonObject)item);
+        if (parameter.getName().equals("useConventions")) {
+          useConventionsFound = true;
+          assertEquals("useConventions has been updated",
+                       Boolean.valueOf(!((Boolean)originalUseConventions.getValue())),
+                       parameter.getValue());
+        } // useConventions
+      } // next item
+      assertTrue("useConventions was returned after update", useConventionsFound);
+    } finally { // regardless, always try to restore the original parameters
+      put = l.put("api/admin/serialization/text/plain");
+      put.setHeader("Content-Type", "application/x-www-form-urlencoded");
+      put.setHeader("Accept", "application/json");
+      for (Parameter parameter : originalParameters.values()) {
+        if (parameter.getValue() != null) {
+          put.setParameter(parameter.getName(), parameter.getValue());
+        }
+      } // next parameter
+      response = new Response(put.post(), false);
+      response.checkForErrors();
+    }
+    // ensure original value as restored
+    request = l.get("api/admin/serialization/text/plain");
+    response = new Response(request.get(), false);
+    response.checkForErrors();
+    parameters = (JsonArray)response.getModel();
+    boolean useConventionsFound = false;
+    for (Object item : parameters) {
+      Parameter parameter = new Parameter();
+      parameter.fromJson((JsonObject)item);
+      if (parameter.getName().equals("useConventions")) {
+        useConventionsFound = true;
+        assertEquals("useConventions has been restored",
+                     (Boolean)originalUseConventions.getValue(),
+                     parameter.getValue());
+      } // useConventions
+    } // next item
+    assertTrue("useConventions was returned after restore", useConventionsFound);
+    
+    // validation tests
+    try {
+      put = l.put("api/admin/serialization");
+      put.setHeader("Content-Type", "application/x-www-form-urlencoded");
+      put.setHeader("Accept", "application/json");
+      response = new Response(put.post(), false);
+      response.checkForErrors();
+      fail("Should fail when no MIME-type is specified");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 400, x.getResponse().getHttpStatus());
+    }
+    try {
+      put = l.put("api/admin/serialization/");
+      put.setHeader("Content-Type", "application/x-www-form-urlencoded");
+      put.setHeader("Accept", "application/json");
+      response = new Response(put.post(), false);
+      response.checkForErrors();
+      fail("Should fail when MIME-type is blank");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 400, x.getResponse().getHttpStatus());
+    }
+    
+    try {
+      put = l.put("api/admin/serializationnonexistent/type");
+      put.setHeader("Content-Type", "application/x-www-form-urlencoded");
+      put.setHeader("Accept", "application/json");
+      response = new Response(put.post(), false);
+      response.checkForErrors();
+      fail("Should fail when MIME-type is invalid");
+    } catch (ResponseException x) {
+      System.out.println(x.toString());
+      assertEquals("Correct status", 404, x.getResponse().getHttpStatus());
     }
   }
   

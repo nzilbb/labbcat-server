@@ -19,7 +19,17 @@
     }
     Serialization handler = new Serialization(tempDir);
     initializeHandler(handler, request, response);
-    if ("POST".equals(request.getMethod())) { // POST
+    JsonObject json = null;
+    if ("GET".equals(request.getMethod())) { // GET
+      json = handler.get(
+        request.getPathInfo(),
+        (status)->response.setStatus(status));
+    } else if ("PUT".equals(request.getMethod())) { // PUT
+      json = handler.put(
+        request.getPathInfo(),
+        parseParameters(request),
+        (status)->response.setStatus(status));
+    } else if ("POST".equals(request.getMethod())) { // POST
       // load multipart request parameters - the implementation depends on the servlet container:
       // Server info something like "Apache Tomcat/9.0.58 (Ubuntu)" or "Apache Tomcat/10.1.36"
       boolean tomcat9 = application.getServerInfo().matches(".*Tomcat/9.*");
@@ -30,19 +40,18 @@
       } 
       try (RequestParameters parameters =
            (RequestParameters) request.getAttribute("multipart-parameters")) {
-        JsonObject json = handler.post(
+        json = handler.post(
           parameters,
-          (status)->response.setStatus(status),
-          getAnnotatorDir());
-        if (json != null) {
-          JsonWriter writer = Json.createWriter(response.getWriter());
-          writer.writeObject(json);   
-          writer.close();
-        }
+          (status)->response.setStatus(status));
       } // delete any temporary files
     } else if ("OPTIONS".equals(request.getMethod())) {
-      response.addHeader("Allow", "OPTIONS, POST");
+      response.addHeader("Allow", "OPTIONS, GET, POST");
     } else {
       response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+    }
+    if (json != null) {
+      JsonWriter writer = Json.createWriter(response.getWriter());
+      writer.writeObject(json);   
+      writer.close();
     }
 }%>

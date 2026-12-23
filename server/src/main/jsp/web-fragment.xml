@@ -206,7 +206,7 @@
   <!--servlet-mapping><servlet-name>api/admin/annotator.jsp</servlet-name><url-pattern>/admin/annotator/*</url-pattern></servlet-mapping-->
 
   <servlet><servlet-name>api/admin/serialization.jsp</servlet-name><jsp-file>/jsp/api/admin/serialization.jsp</jsp-file></servlet>
-  <servlet-mapping><servlet-name>api/admin/serialization.jsp</servlet-name><url-pattern>/api/admin/serialization</url-pattern></servlet-mapping>
+  <servlet-mapping><servlet-name>api/admin/serialization.jsp</servlet-name><url-pattern>/api/admin/serialization/*</url-pattern></servlet-mapping>
   
   <servlet><servlet-name>api/admin/icon.jsp</servlet-name><jsp-file>/jsp/api/admin/icon.jsp</jsp-file></servlet>
   <servlet-mapping><servlet-name>api/admin/icon.jsp</servlet-name><url-pattern>/api/admin/icon/*</url-pattern></servlet-mapping>

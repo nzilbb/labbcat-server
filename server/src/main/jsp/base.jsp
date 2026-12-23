@@ -10,6 +10,7 @@
     import = "java.net.MalformedURLException"
     import = "java.net.URL"
     import = "java.net.URLEncoder"
+    import = "java.net.URLDecoder"
     import = "java.sql.Connection"
     import = "java.sql.DriverManager"
     import = "java.sql.PreparedStatement"
@@ -48,6 +49,23 @@
     while(names.hasMoreElements()) {
       String name = names.nextElement();
       parameters.put(name, request.getParameterValues(name));
+    }
+    if (parameters.size() == 0
+        && "application/x-www-form-urlencoded".equals(request.getContentType())) {
+      try { // probably a PUT request with parameters in the body
+        // parse the parameter values
+        String body = IO.InputStreamToString(request.getInputStream());
+        String[] params = body.split("&");
+        for (String param : params) {
+          if (param.length() > 0) {
+            String[] parts = param.split("=", 2);
+            parameters.put(
+              URLDecoder.decode(parts[0]),
+              parts.length > 1?URLDecoder.decode(parts[1]):"true");
+          }
+        }
+      } catch(Exception exception) {
+      }
     }
     return parameters;
   } // end of parseParameters()

@@ -41,25 +41,91 @@ import java.util.Vector;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 import javax.json.Json;
+import javax.json.JsonArrayBuilder;
 import javax.json.JsonObject;
 import javax.json.JsonObjectBuilder;
 import javax.json.JsonReader;
+import nzilbb.ag.Layer;
 import nzilbb.ag.PermissionException;
+import nzilbb.ag.Schema;
 import nzilbb.ag.StoreException;
 import nzilbb.ag.serialize.*;
+import nzilbb.ag.serialize.util.ConfigurationHelper;
 import nzilbb.ag.serialize.util.IconHelper;
 import nzilbb.labbcat.server.api.APIRequestHandler;
 import nzilbb.labbcat.server.api.RequestParameters;
 import nzilbb.labbcat.server.api.RequiredRole;
 import nzilbb.labbcat.server.db.SqlGraphStoreAdministration;
+import nzilbb.configure.Parameter;
+import nzilbb.configure.ParameterSet;
 import nzilbb.util.IO;
 import nzilbb.util.SemanticVersionComparator;
 
 /**
  * Servlet that manages installation/upgrade/uninstallation of formatters (serializers/deserializers).
- * <h4>/api/admin/serialization</h4>
- * <p> Only the POST method is accepted. The protocol for installation of a serialization
- * module is:
+ * <h4>/api/admin/serialization[/<var>MIME-type</var>]</h4>
+ *  <p> The following operations, specified by the HTTP method, are supported:
+ *   <dl>
+ *    <dt> GET </dt><dd> List the parameters of the given <var>MIME-type</var> serialization.
+ *    <var>MIME-type</var> slashes must not be URL-encoded, e.g. <q>text/plain</q> should be
+ *     specified as <tt>/api/admin/serialization/text/plain</tt>
+ *     <ul>
+ *      <li><em> Response Body </em> - The normal JSON-encoded response envelope, where
+ *       the "model" is an array of parameter definitions, each with the following
+ *       attributes:
+ *   <dl>
+ *     <dt> name </dt><dd> The parameter's name. </dd>
+ *     <dt> label </dt><dd> A label that might be presented to a user. </dd>
+ *     <dt> hint </dt><dd> A text hint that might be displayed to a user. </dd>
+ *     <dt> type </dt><dd> The type of the parameter. </dd>
+ *     <dt> value </dt><dd> The value (or default value) of the parameter. </dd> 
+ *     <dt> required </dt><dd> Whether the parameter is required (true) or optional (false). </dd> 
+ *     <dt> possibleValues </dt><dd> A list of possible values for value,
+ *                                   if the possibilities are a closed set.  </dd>
+ *   </dl>
+ *      <li><em> Response Status </em>
+ *        <ul>
+ *         <li><em> 200 </em> : The parameter information was successfully returned. </li>
+ *         <li><em> 400 </em> : No MIME-type was specified. </li>
+ *         <li><em> 404 </em> : The specified MIME-type was not found. </li>
+ *        </ul>
+ *      </li>
+ *      </li>
+ *     </ul>
+ *    </dd>
+ *    <dt> PUT </dt><dd> Set value for parameters of the given <var>MIME-type</var> serialization.
+ *    <var>MIME-type</var> slashes must not be URL-encoded, e.g. <q>text/plain</q> should be
+ *     specified as <tt>/api/admin/serialization/text/plain</tt>
+ *     <ul>
+ *      <li><em> Request Body </em> - URL-encoded parameters specifying the values of
+ *        parameters returned by the corresponding GET request.
+ *        i.e. serialization parameter, there should be an HTTP parameter with the
+ *        corresponding name and value.</li>
+ *      <li><em> Response Body </em> - The normal JSON-encoded response envelope, where
+ *       the "model" is an array of parameter definitions with updated values,
+ *       each with the following attributes:
+ *   <dl>
+ *     <dt> name </dt><dd> The parameter's name. </dd>
+ *     <dt> label </dt><dd> A label that might be presented to a user. </dd>
+ *     <dt> hint </dt><dd> A text hint that might be displayed to a user. </dd>
+ *     <dt> type </dt><dd> The type of the parameter. </dd>
+ *     <dt> value </dt><dd> The value (or default value) of the parameter. </dd> 
+ *     <dt> required </dt><dd> Whether the parameter is required (true) or optional (false). </dd> 
+ *     <dt> possibleValues </dt><dd> A list of possible values for value,
+ *                                   if the possibilities are a closed set.  </dd>
+ *   </dl>
+ *      <li><em> Response Status </em>
+ *        <ul>
+ *         <li><em> 200 </em> : The parameter information was successfully updated. </li>
+ *         <li><em> 400 </em> : No MIME-type was specified. </li>
+ *         <li><em> 404 </em> : The specified MIME-type was not found. </li>
+ *        </ul>
+ *      </li>
+ *      </li>
+ *     </ul>
+ *    </dd>
+ *    <dt> POST </dt><dd> Upload and then installation (or cancel installation) of
+ *    a serializer module. 
  * <ol>
  *
  *  <li> Upload the formatter .jar file with a multipart POST request (the first file
@@ -103,12 +169,23 @@ import nzilbb.util.SemanticVersionComparator;
  *   </dl>
  *  </li>
  * </ol>
- * 
- * <p> Serialization modules can be uninstalled by making a POST request with the following
- * application/x-www-form-urlencoded parameters:
- *   <dl>
- *     <dt> action </dt><dd> <q>uninstall</q> </dd>
- *     <dt> mimeType </dt><dd> The MIME (Content) Type handled by the serialization. </dd>
+ * </dd>
+ *    <dt> DELETE </dt><dd> Uninstall the given <var>MIME-type</var> serialization.
+ *    <var>MIME-type</var> slashes must not be URL-encoded, e.g. <q>text/plain</q> should be
+ *     specified as <tt>/api/admin/serialization/text/plain</tt>
+ *     <ul>
+ *      <li><em> Response Body </em> - The normal JSON-encoded response envelope,
+ *                                     with no "model" attribute.
+ *      <li><em> Response Status </em>
+ *        <ul>
+ *         <li><em> 200 </em> : The serialization was successfully uninstalled. </li>
+ *         <li><em> 400 </em> : No MIME-type was specified. </li>
+ *         <li><em> 404 </em> : The specified MIME-type was not found. </li>
+ *        </ul>
+ *      </li>
+ *      </li>
+ *     </ul>
+ *    </dd>
  *   </dl>
  * @author Robert Fromont robert@fromont.net.nz
  */
@@ -133,14 +210,184 @@ public class Serialization extends APIRequestHandler {
   } // end of constructor
   
   /**
+   * GET handler - list parameters for serialization module.
+   * @param pathInfo The URL path.
+   * @param httpStatus Receives the response status code, in case of error.
+   * @return A JSON object as the request response.
+   */
+  public JsonObject get(String pathInfo, Consumer<Integer> httpStatus) {
+    try {
+      SqlGraphStoreAdministration store = getStore();
+      try {
+        if (!hasAccess(store.getConnection())) { 
+          httpStatus.accept(SC_FORBIDDEN);
+          return null;
+        }
+        if (pathInfo == null || pathInfo.length() <= 1) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        String mimeType = pathInfo.replaceAll("^/",""); // strip leading slash
+        if (mimeType.length() == 0) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        // the browser may be passing literal "+" characters, which are interpreted as
+        // spaces, so convert any spaces back to +'s
+        mimeType = mimeType.replace(" ","+");
+
+        // could be a deserializer, a serializer, or both
+        GraphDeserializer deserializer = store.deserializerForMimeType(mimeType);
+        GraphSerializer serializer = store.serializerForMimeType(mimeType);
+        if (serializer == null && deserializer == null) {
+          httpStatus.accept(SC_NOT_FOUND);
+          return failureResult("Invalid ID: {0}", mimeType);
+        }
+        SerializationDescriptor descriptor = deserializer != null?
+          deserializer.getDescriptor():serializer.getDescriptor();
+
+        // get current configuration...
+        Schema schema = store.getSchema();
+        ParameterSet configuration = new ParameterSet();
+        // start with defaults
+        if (deserializer != null) deserializer.configure(configuration, schema);
+        else if (serializer != null) serializer.configure(configuration, schema);
+        // load saved configuration
+        ConfigurationHelper.LoadConfiguration(
+          descriptor, configuration, store.getSerializersDirectory(), schema);
+
+        // encode the parameters
+        JsonArrayBuilder model = Json.createArrayBuilder();
+        for (Parameter parameter : configuration.values()) {
+          model.add(parameter.toJson());
+        } // next parameter
+        
+        return successResult(model.build(), null);
+      } finally {
+        cacheStore(store);
+      }
+    } catch (PermissionException x) {
+      httpStatus.accept(SC_FORBIDDEN);
+      return failureResult(x);
+    } catch (SQLException x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
+    } catch (Exception x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
+    }
+  }
+
+  /**
+   * PUT handler - list stimulus files.
+   * @param pathInfo The URL path.
+   * @param parameters Request parameter map.
+   * @param httpStatus Receives the response status code, in case of error.
+   * @return A JSON object as the request response.
+   */
+  public JsonObject put(
+    String pathInfo, RequestParameters parameters, Consumer<Integer> httpStatus) {
+    // context.servletLog(pathInfo + " " + parameters);
+    try {
+      SqlGraphStoreAdministration store = getStore();
+      try {
+        if (!hasAccess(store.getConnection())) { 
+          httpStatus.accept(SC_FORBIDDEN);
+          return null;
+        }
+        if (pathInfo == null || pathInfo.length() <= 1) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        String mimeType = pathInfo.replaceAll("^/",""); // strip leading slash
+        if (mimeType.length() == 0) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        // the browser may be passing literal "+" characters, which are interpreted as
+        // spaces, so convert any spaces back to +'s
+        mimeType = mimeType.replace(" ","+");
+
+        // could be a deserializer, a serializer, or both
+        GraphDeserializer deserializer = store.deserializerForMimeType(mimeType);
+        GraphSerializer serializer = store.serializerForMimeType(mimeType);
+        if (serializer == null && deserializer == null) {
+          httpStatus.accept(SC_NOT_FOUND);
+          return failureResult("Invalid ID: {0}", mimeType);
+        }
+        SerializationDescriptor descriptor = deserializer != null?
+          deserializer.getDescriptor():serializer.getDescriptor();
+
+        // get current configuration...
+        Schema schema = store.getSchema();
+        ParameterSet configuration = new ParameterSet();
+        // start with defaults
+        if (deserializer != null) deserializer.configure(configuration, schema);
+        else if (serializer != null) serializer.configure(configuration, schema);
+        // load saved configuration
+        ConfigurationHelper.LoadConfiguration(
+          descriptor, configuration, store.getSerializersDirectory(), schema);
+
+        // set parameter values
+        for (Parameter parameter : configuration.values()) {
+          String value = parameters.getString(parameter.getName());
+          context.servletLog(mimeType + " " + parameter.getName() + "=" + value);
+          if (value == null || value.length() == 0) {
+            parameter.setValue(null);
+          } else if (parameter.getType().equals(Layer.class)) {
+            parameter.setValue(schema.getLayer(value));
+          } else if (parameter.getType().equals(Integer.class)) {
+            parameter.setValue(Integer.valueOf(value));
+          } else if (parameter.getType().equals(Double.class)) {
+            parameter.setValue(Double.valueOf(value));
+          } else if (parameter.getType().equals(Boolean.class)) {
+            if (value.equalsIgnoreCase("false")) {
+              parameter.setValue(Boolean.FALSE);
+            } else {
+              parameter.setValue(Boolean.TRUE);
+            }
+          } else { // everything else given a string
+            parameter.setValue(value);
+          }
+        } // next parameter	       
+        // save the configuration
+        ConfigurationHelper.SaveConfiguration(
+          descriptor, configuration, store.getSerializersDirectory());        
+        
+        // encode the parameters
+        JsonArrayBuilder model = Json.createArrayBuilder();
+        for (Parameter parameter : configuration.values()) {
+          model.add(parameter.toJson());
+        } // next parameter
+        
+        return successResult(model.build(), "Formatter configured");
+      } finally {
+        cacheStore(store);
+      }
+    } catch (PermissionException x) {
+      httpStatus.accept(SC_FORBIDDEN);
+      return failureResult(x);
+    } catch (SQLException x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
+    } catch (Exception x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
+    }
+  }
+
+  /**
    * POST handler - receive an uploaded file or an installation confirmation.
    * @param parameters Request parameter map.
    * @param httpStatus Receives the response status code, in case of error.
-   * @param annotatorDir The directory in which annotator jars and their files are stored.
    * @return JSON-encoded object representing the response
    */
   @SuppressWarnings("rawtypes")
-  public JsonObject post(RequestParameters parameters, Consumer<Integer> httpStatus, File annotatorDir) {
+  public JsonObject post(RequestParameters parameters, Consumer<Integer> httpStatus) {
 
     try {
       SqlGraphStoreAdministration store = getStore();
@@ -262,7 +509,7 @@ public class Serialization extends APIRequestHandler {
             return failureResult("Missing parameter: {0}", "action");
           }
           
-          if (action.equals("uninstall")) { // uninstall
+          if (action.equals("uninstall")) { // uninstall TODO deprecated in favour of delete()
             String mimeType = parameters.getString("mimeType");
             if (mimeType == null) {
               httpStatus.accept(SC_BAD_REQUEST);
@@ -282,6 +529,10 @@ public class Serialization extends APIRequestHandler {
               jar = IO.JarFileOfClass(serializer.getClass());
               store.deregisterSerializer(serializer);
             }
+            SerializationDescriptor descriptor 
+              = deserializer != null?deserializer.getDescriptor()
+              : serializer != null?serializer.getDescriptor()
+              : null;
             
             if (deserializer == null && serializer == null) {
               httpStatus.accept(SC_NOT_FOUND);
@@ -289,7 +540,12 @@ public class Serialization extends APIRequestHandler {
             }
             
             // delete jar file
-            if (jar != null) jar.delete();
+            if (jar != null) {
+              jar.delete();
+              File xmlFile = new File(
+                jar.getParentFile(), ConfigurationHelper.ConfigurationFilename(descriptor));
+              if (xmlFile.exists()) xmlFile.delete();
+            }
             return successResult(null, "Formatter uninstalled"); 
             
           } else { // install/cancel
@@ -432,6 +688,80 @@ public class Serialization extends APIRequestHandler {
     } catch (IOException x) {
       httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
       return failureResult("Communcation error: {0}", x.getMessage());
+    }
+  }
+
+  /**
+   * DELETE handler - uninstall the serialization module.
+   * @param pathInfo The URL path.
+   * @param httpStatus Receives the response status code, in case of error.
+   * @return A JSON object as the request response.
+   */
+  public JsonObject delete(String pathInfo, Consumer<Integer> httpStatus) {
+    try {
+      SqlGraphStoreAdministration store = getStore();
+      try {
+        if (!hasAccess(store.getConnection())) { 
+          httpStatus.accept(SC_FORBIDDEN);
+          return null;
+        }
+        if (pathInfo == null || pathInfo.length() <= 1) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        String mimeType = pathInfo.replaceAll("^/",""); // strip leading slash
+        if (mimeType.length() == 0) {
+          httpStatus.accept(SC_BAD_REQUEST);
+          return failureResult("No ID specified.");
+        }
+        // the browser may be passing literal "+" characters, which are interpreted as
+        // spaces, so convert any spaces back to +'s
+        mimeType = mimeType.replace(" ","+");
+
+        // deregister the serializer/deserializer
+        File jar = null;
+        GraphDeserializer deserializer = store.deserializerForMimeType(mimeType);
+        if (deserializer != null) {
+          jar = IO.JarFileOfClass(deserializer.getClass());
+          store.deregisterDeserializer(deserializer);
+        }
+        GraphSerializer serializer = store.serializerForMimeType(mimeType);
+        if (serializer != null) {
+          jar = IO.JarFileOfClass(serializer.getClass());
+          store.deregisterSerializer(serializer);
+        }
+        SerializationDescriptor descriptor 
+          = deserializer != null?deserializer.getDescriptor()
+          : serializer != null?serializer.getDescriptor()
+          : null;
+        
+        if (deserializer == null && serializer == null) {
+          httpStatus.accept(SC_NOT_FOUND);
+          return failureResult("Formatter not found: {0}", mimeType);
+        }
+        
+        // delete jar file
+        if (jar != null) {
+          jar.delete();
+          File xmlFile = new File(
+            jar.getParentFile(), ConfigurationHelper.ConfigurationFilename(descriptor));
+          if (xmlFile.exists()) xmlFile.delete();
+        }
+        return successResult(null, "Formatter uninstalled"); 
+      } finally {
+        cacheStore(store);
+      }
+    } catch (PermissionException x) {
+      httpStatus.accept(SC_FORBIDDEN);
+      return failureResult(x);
+    } catch (SQLException x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
+    } catch (Exception x) {
+      context.servletLog(pathInfo + " " + x);
+      httpStatus.accept(SC_INTERNAL_SERVER_ERROR);
+      return failureResult(x);
     }
   }
 

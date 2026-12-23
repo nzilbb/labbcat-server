@@ -117,7 +117,7 @@ public class Annotations extends APIRequestHandler {
   } // end of constructor
   
   /**
-   * GET handler - list stimulus files.
+   * GET handler - list annotation statistics for the given layer.
    * @param pathInfo The URL path.
    * @param httpStatus Receives the response status code, in case of error.
    * @return A JSON object as the request response.
