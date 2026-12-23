@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../environments/environment';
 
 import { MessageService, LabbcatService, SerializationDescriptor } from 'labbcat-common';
@@ -26,7 +26,8 @@ export class AdminFormattersComponent extends AdminComponent implements OnInit {
     constructor(
         labbcatService: LabbcatService,
         messageService: MessageService,
-        route: ActivatedRoute
+        route: ActivatedRoute,
+        private router: Router
     ) {
         super(labbcatService, messageService, route);
     }
@@ -118,9 +119,7 @@ export class AdminFormattersComponent extends AdminComponent implements OnInit {
                 this.percentCompleted = this.uploadedFormatter = this.jar
                     = this.previousVersion = null;
                 // navigate to settings page
-                document.location = environment.baseUrl
-                    +"admin/serialization?mimetype="
-                    +encodeURIComponent(response.mimeType).replace("+", "%2B");
+                this.router.navigate(['..','formatter',response.mimeType]);
             });
     }
     

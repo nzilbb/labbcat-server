@@ -1,0 +1,44 @@
+<h2 id="title" i18n="page header">Formatter Configuration</h2>
+<h2 id="title" *ngIf="descriptor">
+  <img src="{{descriptor.icon}}" class="icon" alt="🖹">
+  {{descriptor.name}}</h2>
+
+<div *ngIf="schema && parameters" id="parameters" class="list">
+  <div *ngFor="let parameter of parameters" class="item"
+       title="{{parameter.hint}}">
+    <label for="{{parameter.name}}">{{parameter.label||parameter.name}}</label>
+    <span class="value">
+      <legend>{{parameter.label}}</legend>
+      <select *ngIf="parameter.possibleValues && parameter.possibleValues.length"
+              [(ngModel)]="parameter.value"
+              (input)="changed=true">
+        <option *ngFor="let option of parameter.possibleValues">{{option}}</option>
+      </select>
+      <input *ngIf="(!parameter.possibleValues || !parameter.possibleValues.length) && parameter.type == 'java.lang.String'"
+             id="{{parameter.name}}"
+             type="text"
+             [(ngModel)]="parameter.value"
+             (input)="changed=true">
+      <input *ngIf="(!parameter.possibleValues || !parameter.possibleValues.length) && parameter.type == 'java.lang.Integer'"
+             id="{{parameter.name}}"
+             type="number" step="1"
+             [(ngModel)]="parameter.value"
+             (input)="changed=true">
+      <input *ngIf="(!parameter.possibleValues || !parameter.possibleValues.length) && parameter.type == 'java.lang.Double'"
+             id="{{parameter.name}}"
+             type="number" step="0.01"
+             [(ngModel)]="parameter.value"
+             (input)="changed=true">
+      <input *ngIf="(!parameter.possibleValues || !parameter.possibleValues.length) && parameter.type == 'java.lang.Boolean'"
+             id="{{parameter.name}}"
+             type="checkbox"
+             [(ngModel)]="parameter.value"
+             (input)="changed=true">
+    </span>
+  </div>
+  <div class="buttons">
+    <lib-button action="save" [processing]="updating"
+                (press)="updateParameters();"
+                *ngIf="changed"></lib-button>
+  </div>
+</div>

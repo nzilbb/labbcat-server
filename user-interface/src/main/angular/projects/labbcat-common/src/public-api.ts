@@ -11,6 +11,7 @@ export * from './lib/anchor';
 export * from './lib/media-file';
 export * from './lib/serialization-descriptor';
 export * from './lib/user';
+export * from './lib/parameter';
 export * from './lib/labbcat.service';
 export * from './lib/message.service';
 export * from './lib/url-encode.pipe';

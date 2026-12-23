@@ -5977,13 +5977,10 @@
      */
     uninstallSerialization(mimeType, onResult) {
       this.createRequest(
-        "uninstallSerialization", null, onResult, this.baseUrl+"api/admin/serialization",
-        "POST", // not GET, because the number of parameters can make the URL too long
-        null, "application/x-www-form-urlencoded;charset=\"utf-8\"")
-        .send(this.parametersToQueryString({
-          mimeType : mimeType,
-          action : "uninstall"
-        }));
+        "uninstallSerialization", null, onResult, this.baseUrl+"api/admin/serialization/"+mimeType,
+        "DELETE",
+        null)
+        .send();
     }
 
     /**

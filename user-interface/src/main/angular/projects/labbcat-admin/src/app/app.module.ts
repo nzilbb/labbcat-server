@@ -35,6 +35,7 @@ import { AdminAttributesComponent } from './admin-attributes/admin-attributes.co
 import { AdminCategoriesComponent } from './admin-categories/admin-categories.component';
 import { AdminAgreementComponent } from './admin-agreement/admin-agreement.component';
 import { AdminFormattersComponent } from './admin-formatters/admin-formatters.component';
+import { AdminFormatterComponent } from './admin-formatter/admin-formatter.component';
 import { AdminUpgradeComponent } from './admin-upgrade/admin-upgrade.component';
 import { AdminExportComponent } from './admin-export/admin-export.component';
 import { AdminTasksComponent } from './admin-tasks/admin-tasks.component';
@@ -76,6 +77,7 @@ import { ActivityComponent } from './activity/activity.component';
         AdminDashboardComponent,
         AdminAgreementComponent,
         AdminFormattersComponent,
+        AdminFormatterComponent,
         AdminUpgradeComponent,
         AdminExportComponent,
         AdminTasksComponent,
@@ -139,6 +141,8 @@ import { ActivityComponent } from './activity/activity.component';
             { path: 'agreement', component: AdminAgreementComponent,
               canDeactivate: [PendingChangesGuard]},
             { path: 'formatters', component: AdminFormattersComponent,
+              canDeactivate: [PendingChangesGuard]},
+            { path: 'formatter/:mimeType', component: AdminFormatterComponent,
               canDeactivate: [PendingChangesGuard]},
             { path: 'upgrade', component: AdminUpgradeComponent},
             { path: 'export', component: AdminExportComponent},

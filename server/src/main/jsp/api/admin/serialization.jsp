@@ -44,8 +44,12 @@
           parameters,
           (status)->response.setStatus(status));
       } // delete any temporary files
+    } else if ("DELETE".equals(request.getMethod())) { // DELETE
+      json = handler.delete(
+        request.getPathInfo(),
+        (status)->response.setStatus(status));
     } else if ("OPTIONS".equals(request.getMethod())) {
-      response.addHeader("Allow", "OPTIONS, GET, POST");
+      response.addHeader("Allow", "OPTIONS, GET, PUT, POST, DELETE");
     } else {
       response.setStatus(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
     }
